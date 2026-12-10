@@ -1,0 +1,16 @@
+{
+  "name": "Sílabo Médico",
+  "short_name": "Sílabo",
+  "description": "Sílabo general de medicina con el peso de cada tema en EsSalud, ENAM, ENARM y MIR",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F9",
+  "theme_color": "#0B1220",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
