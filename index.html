@@ -122,6 +122,9 @@ h2.sec.stickbox{margin-top:18px;padding-bottom:10px;margin-bottom:2px}
 .kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c));box-shadow:0 6px 14px -6px var(--c);margin-bottom:10px}
 .kpi .ic svg{width:18px;height:18px}
 .kpi .l{color:var(--mute);font-size:12px;font-weight:700}
+.kpi .ks{font-size:12px;color:var(--mute);font-weight:600;margin-top:3px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kpi .ks[data-copy]{cursor:pointer}
+.kpi .ks[data-copy]:hover{color:var(--accent)}
 .kpi .v{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.1;margin-top:2px}
 .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
 .hcard{padding:18px 20px}
@@ -198,6 +201,8 @@ h2.sec.stickbox{margin-top:18px;padding-bottom:10px;margin-bottom:2px}
 .srow .btn{opacity:0;transition:.15s}
 .srow:hover .btn{opacity:1}
 .compl{font-style:italic;color:var(--faint);font-size:12px}
+.cum{margin-left:4px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:700;font-size:11px}
+.filters .seg{box-shadow:none}
 input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;margin:0}
 /* ---------- bandeja / toast */
 .tray{position:fixed;left:50%;bottom:18px;z-index:30;color:#fff;border-radius:16px;padding:8px 10px 8px 16px;display:flex;gap:8px;align-items:center;max-width:calc(100% - 24px);
@@ -224,12 +229,39 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:po
 .rk .num{text-align:right}
 .flash{animation:fl 1.8s ease}
 @keyframes fl{0%,40%{background:color-mix(in srgb,#FACC15 28%,transparent)}100%{background:transparent}}
+.thb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:2px 4px;margin:-2px -4px;border-radius:6px;transition:background .15s,color .15s}
+.thb:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink)}
+.thb .ti{display:inline-flex;align-items:center;gap:2px;opacity:.55;font-size:12px}
+.thb:hover .ti,.thb.act .ti,.thb.so .ti{opacity:1}
+.thb.act,.thb.so{color:var(--accent)}
+.thb.act{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+th.n .thb{justify-content:center}
+.fpop{position:fixed;z-index:60;display:none;flex-direction:column;gap:8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 50px -16px rgba(2,6,23,.45);overflow:auto;animation:up .2s var(--ease)}
+.fpop.on{display:flex}
+.fp-h{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--mute)}
+.fp-sort{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fpop input[type=search],.fpop input[type=text]{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--band);outline:none}
+.fpop input:focus{border-color:var(--accent)}
+.fp-list{max-height:240px;overflow:auto;display:flex;flex-direction:column;gap:1px;border-top:1px solid var(--line);padding-top:4px}
+.fp-it{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;cursor:pointer;font-size:13px}
+.fp-it:hover{background:var(--band)}
+.fp-it span{flex:1}
+.fp-it em{font-style:normal;color:var(--faint);font-size:11px;font-weight:700}
+.fp-all{font-weight:700}
+.fp-num{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fp-num label{font-size:12px;font-weight:700;color:var(--mute);display:grid;gap:4px}
+.fp-note{font-size:11px;color:var(--faint)}
+.fp-f{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:8px}
+.minp{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.minp input{width:70px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--band);outline:none}
+.minp input:focus{border-color:var(--accent)}
 .hide{display:none!important}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}}
 @media (max-width:760px){
   .top .sub{display:none}
   .scroll{overflow-x:auto}
+  .scroll .t th{top:0}
   .t.wide{min-width:720px}
   .t.wide td:last-child{min-width:250px}
   .t.wide td:nth-child(4){min-width:140px}
@@ -269,14 +301,12 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);cursor:po
   <div class="wrap navrow"><nav class="tabs" id="tabs"><span class="ind" id="ind"></span>
     <button data-v="panel" class="on">Panel</button>
     <button data-v="silabo">Sílabo</button>
-    <button data-v="ranking">Ranking</button>
     <button data-v="examenes">Exámenes</button>
   </nav><div class="hx" id="hx"><span>Distribución</span><div class="seg" data-seg="gx"></div></div></div>
 </header>
 <main>
   <section id="v-panel"></section>
   <section id="v-silabo" class="hide"></section>
-  <section id="v-ranking" class="hide"></section>
   <section id="v-examenes" class="hide"></section>
 </main>
 <div class="tray" id="tray">
@@ -367,10 +397,10 @@ const rendered = {};
 function go(v){
   VIEW=v; store.set('view',v);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  ['panel','silabo','ranking','examenes'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
-  ({panel:renderPanel,silabo:renderSilabo,ranking:renderRanking,examenes:renderExam})[v]();
+  ['panel','silabo','examenes'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  ({panel:renderPanel,silabo:renderSilabo,examenes:renderExam})[v]();
   const sec=$('#v-'+v); sec.classList.remove('fade'); void sec.offsetWidth; sec.classList.add('fade');
-  $('#hx').classList.toggle('hide',!(v==='panel'||v==='ranking')); drawHX(); moveInd(); stickLayout(); window.scrollTo(0,0);
+  $('#hx').classList.toggle('hide',v!=='panel'); drawHX(); moveInd(); stickLayout(); window.scrollTo(0,0);
 }
 function drawHX(){ $('#hx .seg').innerHTML=EXOPTS.map(([v,l])=>`<button data-v="${v}" class="${v===PX?'on':''}">${l}</button>`).join(''); }
 function stickLayout(){
@@ -421,9 +451,10 @@ function ring(v,max,col,size,sw,txt){
 }
 function countUp(root){
   root.querySelectorAll('[data-count]').forEach(el=>{
-    const to=+el.dataset.count, t0=performance.now(), dur=900;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to.toLocaleString('es');return;}
-    const step=now=>{const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e).toLocaleString('es'); if(p<1) requestAnimationFrame(step);};
+    const to=+el.dataset.count, t0=performance.now(), dur=900, dec=+(el.dataset.dec||0), suf=el.dataset.suf||'';
+    const f=v=>v.toLocaleString('es',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=f(to);return;}
+    const step=now=>{const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=f(to*e); if(p<1) requestAnimationFrame(step);};
     requestAnimationFrame(step);
   });
 }
@@ -438,12 +469,22 @@ document.addEventListener('mouseover',e=>{
 function renderPanel(){
   const el=$('#v-panel');
   const k=PX; const val=o=> k===4?o.g:o.p[k];
-  const nAlta = D.temas.filter(t=>prioT(t,k)==='Alta').length;
-  const kp=[['Áreas',D.areas.length,'#7C3AED','area'],['Especialidades',D.esp.length,'#2563EB','esp'],['Temas',D.temas.length,'#0D9488','tema'],
-    ['Subtemas',Object.keys(SUB).length,'#EA580C','sub'],['Prioridad alta · '+EXNAME(k),nAlta,'#16A34A','alta'],
-    ['Complementarios',D.temas.filter(t=>t.compl).length,'#DB2777','comp']];
-  let h=`<div class="kpis fade">${kp.map(([l,v,c,ic],i)=>`<div class="card kpi lift" style="--c:${c};--i:${i}"><div class="ic">${svgI(ICON[ic])}</div><div class="l">${l}</div><div class="v" data-count="${v}">0</div></div>`).join('')}</div>`;
-  h+=`<h2 class="sec">Distribución · ${EXNAME(k)}</h2>`;
+  const alta = D.temas.filter(t=>prioT(t,k)==='Alta');
+  const pesoAlta = alta.reduce((s2,t)=>s2+pctT(t,k),0), subAlta = alta.reduce((s2,t)=>s2+t.subs.length,0);
+  const pres = D.temas.filter(t=>!t.compl && (pctT(t,k)||0)>0).length;
+  const mx = (arr,f)=>arr.reduce((b2,x)=>f(x)>f(b2)?x:b2,arr[0]);
+  const tA=mx(D.areas,val), tE=mx(D.esp,val), tT=mx(D.temas.filter(t=>!t.compl),t=>pctT(t,k));
+  const de = k===4?'del promedio':'del examen';
+  const kp=[
+    {l:'Temas que aparecen',v:pres,d:0,u:'',s:`de ${D.temas.length} temas del sílabo`,c:'#0D9488',ic:'tema'},
+    {l:'Temas de prioridad alta',v:alta.length,d:0,u:'',s:`${subAlta} subtemas por estudiar`,c:'#16A34A',ic:'alta'},
+    {l:'Peso de los temas de prioridad alta',v:pesoAlta,d:1,u:' %',s:`${de}, con solo ${alta.length} temas`,c:'#7C3AED',ic:'sub'},
+    {l:'Área con más peso',v:val(tA),d:1,u:' %',s:tA.n,c:tA.col,ic:'area'},
+    {l:'Especialidad con más peso',v:val(tE),d:1,u:' %',s:`${tE.c} ${tE.n}`,c:'#2563EB',ic:'esp'},
+    {l:'Tema con más peso',v:pctT(tT,k),d:2,u:' %',s:`${tT.c} ${tT.n}`,c:'#EA580C',ic:'comp',copy:tT.c},
+  ];
+  let h=`<div class="kpis fade">${kp.map((x,i)=>`<div class="card kpi lift" style="--c:${x.c};--i:${i}"><div class="ic">${svgI(ICON[x.ic])}</div><div class="l">${x.l}</div><div class="v" data-count="${x.v}" data-dec="${x.d}" data-suf="${x.u}">0</div><div class="ks" title="${esc(x.s)}"${x.copy?` data-copy="${x.copy}"`:''}>${esc(x.s)}</div></div>`).join('')}</div>`;
+  h+=`<h2 class="sec">Distribución · ${EXNAME(k)} <span class="hint">${D.areas.length} áreas · ${D.esp.length} especialidades · ${D.temas.length} temas · ${Object.keys(SUB).length.toLocaleString('es')} subtemas · ${D.temas.filter(t=>t.compl).length} complementarios</span></h2>`;
   // donut áreas
   const asegs=D.areas.map(a=>({v:val(a),c:a.col,l:a.n,t:fmt(val(a),1)}));
   const ntem = a=>D.temas.filter(t=>t.area===a).length;
@@ -465,27 +506,34 @@ function renderPanel(){
   });
   h+=`</div>`;
   // especialidades
-  const es=D.esp.filter(e=>!PA||e.a===PA).slice().sort((x,y)=>val(y)-val(x));
-  const maxE=Math.max(...D.esp.map(val));
-  h+=`<h2 class="sec stickbox">Especialidades por peso · ${EXNAME(k)} <select id="pa" class="btn sm"><option value="">Todas las áreas</option>${D.areas.map(a=>`<option value="${a.c}" ${PA===a.c?'selected':''}>${esc(a.n)}</option>`).join('')}</select> ${legE}</h2>`;
-  h+=`<div class="card scroll fade"><table class="t"><thead><tr><th class="n">#</th><th>Área</th><th>Especialidad</th><th class="hm n">EsSalud</th><th class="hm n">ENAM</th><th class="hm n">ENARM</th><th class="hm n">MIR</th><th>% ${EXNAME(k)}</th><th class="n hm">Temas</th><th class="n">Prioridad</th></tr></thead><tbody>`;
-  es.forEach((e,i)=>{ h+=`<tr><td class="n"><span class="rank ${i<3?'top':''}">${i+1}</span></td><td>${areaChip(e.area)}</td><td><b>${esc(e.n)}</b> <span class="code">${e.c}</span></td>${e.p.map(v=>`<td class="n hm">${fmt(v,1)}</td>`).join('')}<td style="min-width:150px">${bar(val(e),maxE,e.area.col,fmt(val(e),1),Math.min(i,25))}</td><td class="n hm">${e.nt}</td><td class="n">${pchip(pE(val(e)),true)}</td></tr>`; });
-  h+=`</tbody></table></div>`;
-  el.innerHTML=h; countUp(el); syncChecks(); stickLayout();
+  const rk=D.esp.slice().sort((x,y)=>val(y)-val(x)); rk.forEach((e,i)=>e.rank=i+1);
+  const maxE=Math.max(...D.esp.map(val)); const id='pe';
+  const cfg={rows:D.esp,defSort:{k:'sel',dir:-1},cols:[
+    {k:'rank',l:'#',type:'num',th:'n',td:'n',val:e=>e.rank,cell:e=>`<span class="rank ${e.rank<=3?'top':''}">${e.rank}</span>`},
+    {k:'a',l:'Área',type:'cat',order:D.areas.map(a=>a.n),val:e=>e.area.n,cell:e=>areaChip(e.area)},
+    {k:'e',l:'Especialidad',type:'text',val:e=>e.n,txt:e=>e.c+' '+e.n,cell:e=>`<b>${esc(e.n)}</b> <span class="code">${e.c}</span>`},
+    ...EX.map(x=>({k:'x'+x.k,l:x.n,type:'num',unit:'En % del examen',th:'hm n',td:'hm n',val:e=>e.p[x.k],cell:e=>fmt(e.p[x.k],1)})),
+    {k:'sel',l:'% '+EXNAME(k),type:'num',unit:'En %',val:e=>val(e),cell:(e,i)=>`<div style="min-width:150px">${bar(val(e),maxE,e.area.col,fmt(val(e),1),Math.min(i,25))}</div>`},
+    {k:'nt',l:'Temas',type:'num',th:'n hm',td:'n hm',val:e=>e.nt,cell:e=>e.nt},
+    {k:'pr',l:'Prioridad',type:'cat',order:PORDER,th:'n',td:'n',val:e=>pE(val(e)),cell:e=>pchip(pE(val(e)),true)},
+  ],after:n=>{const c=$('#pcount'); if(c) c.textContent=n+' de '+D.esp.length; syncTop();}};
+  h+=`<h2 class="sec stickbox">Especialidades del sílabo · ${EXNAME(k)} ${topSel(id,'a','Todas las áreas',D.areas.map(a=>a.n)).replace('<select','<select class="btn sm"')} ${legE} <span class="hint" id="pcount"></span></h2>`;
+  h+=ftable(id,cfg);
+  el.innerHTML=h; countUp(el); syncChecks(); TB.pe.after(TB.pe.n); bindTop('pe'); stickLayout();
 }
 function rankRows(list,k,start=0){
   const max=Math.max(0.0001,...list.map(t=>pctT(t,k)||0));
   return list.map((t,i)=>`<div class="rk" data-t="${t.c}" style="--i:${i}"><span class="num"><span class="rank ${start+i<3?'top':''}">${start+i+1}</span></span><input type="checkbox" data-sel="${t.c}" title="Seleccionar tema"><span class="code">${t.c}</span><span><span class="tname" data-copy="${t.c}">${esc(t.n)}</span><div class="tmeta">${areaChip(t.area)} ${esc(t.esp.n)}</div></span>${bar(pctT(t,k)||0,max,t.area.col,fmt(pctT(t,k)),Math.min(i,20))}<span>${pchip(prioT(t,k))}</span></div>`).join('');
 }
 document.addEventListener('change',e=>{
-  if(e.target.id==='pa'){PA=e.target.value; store.set('pa',PA); renderPanel();}
   if(e.target.dataset.sel){toggle(e.target.dataset.sel,e.target.checked);}
 });
 document.addEventListener('click',e=>{
   const sb=e.target.closest('[data-seg] button');
   if(sb){ const id=sb.parentElement.dataset.seg, v=sb.dataset.v;
-    if(id==='gx'){PX=+v; store.set('px',PX); drawHX(); RN=50; (VIEW==='ranking'?renderRanking:renderPanel)();}
-    if(id==='ex'){XE=v; store.set('xe',XE); XN=80; renderExam();}
+    if(id==='gx'){PX=+v; store.set('px',PX); drawHX(); renderPanel();}
+    if(id==='sv'){F.sort=v; store.set('f',F); SN=60; setControls(); drawList();}
+    if(id==='ex'){XE=v; store.set('xe',XE); renderExam();}
     if(id==='xv'){XV=v; store.set('xv',XV); renderExam();}
     return; }
   const cp=e.target.closest('[data-copy]');
@@ -526,14 +574,13 @@ function filtered(){
 function renderSilabo(){
   const el=$('#v-silabo');
   if(!rendered.silabo){
-    el.innerHTML=`<div class="stickbox mobnone"><div class="card filters">
+    el.innerHTML=`<div class="stickbox mobnone"><div class="card filters"><div class="seg" data-seg="sv" id="fsv"><button data-v="code">Sílabo</button><button data-v="pct">Ranking</button></div>
       <input type="search" id="fq" placeholder="Buscar tema, subtema o código (ej. 2.1.3, preeclampsia)…" value="${esc(F.q)}">
       <select id="fa"><option value="">Todas las áreas</option>${D.areas.map(a=>`<option value="${a.c}">${a.c}. ${esc(a.n)}</option>`).join('')}</select>
       <select id="fe"></select>
       <select id="fo"><option value="">Examen y complementarios</option><option value="E">Solo de examen</option><option value="C">Solo complementarios</option></select>
       <select id="fx">${EXOPTS.map(([v,l])=>`<option value="${v}">Prioridad: ${l}</option>`).join('')}</select>
       <select id="fp"><option value="">Alta, media y baja</option><option>Alta</option><option>Media</option><option>Baja</option></select>
-      <select id="fs"><option value="code">Orden del sílabo</option><option value="pct">Mayor % primero</option></select>
       <label class="btn sm" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="fsel"> Solo seleccionados</label>
       <button class="btn sm" id="fexp">Expandir todo</button>
       <button class="btn sm" id="fclr">Limpiar filtros</button>
@@ -541,10 +588,10 @@ function renderSilabo(){
     </div>
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px;align-items:center">${legT}<span class="hint" style="font-size:12px;color:var(--mute);font-weight:600">Clic en un nombre para copiar código + nombre · ☰ copia el tema con sus subtemas</span></div></div>
     <div class="card" id="slist"></div>`;
-    const sync=()=>{F.q=$('#fq').value;F.a=$('#fa').value;F.e=$('#fe').value;F.o=$('#fo').value;F.x=$('#fx').value;F.p=$('#fp').value;F.sort=$('#fs').value;F.onlySel=$('#fsel').checked;store.set('f',F);SN=60;drawList();};
+    const sync=()=>{F.q=$('#fq').value;F.a=$('#fa').value;F.e=$('#fe').value;F.o=$('#fo').value;F.x=$('#fx').value;F.p=$('#fp').value;F.onlySel=$('#fsel').checked;store.set('f',F);SN=60;drawList();};
     let deb; $('#fq').oninput=()=>{clearTimeout(deb);deb=setTimeout(sync,150)};
     $('#fa').onchange=()=>{F.e='';fillEsp();sync();};
-    ['#fe','#fo','#fx','#fp','#fs','#fsel'].forEach(s=>$(s).onchange=sync);
+    ['#fe','#fo','#fx','#fp','#fsel'].forEach(s=>$(s).onchange=sync);
     $('#fexp').onclick=()=>{const list=filtered(); const allOpen=list.slice(0,SN).every(r=>OPEN.has(r.t.c)); list.forEach(r=>allOpen?OPEN.delete(r.t.c):OPEN.add(r.t.c)); drawList();};
     $('#fclr').onclick=()=>{Object.assign(F,{q:'',a:'',e:'',o:'',x:4,p:'',sort:'code',onlySel:false}); setControls(); sync();};
     $('#slist').addEventListener('click',e=>{
@@ -556,18 +603,18 @@ function renderSilabo(){
   setControls(); drawList();
 }
 function fillEsp(){ $('#fe').innerHTML=`<option value="">Todas las especialidades</option>`+D.esp.filter(e=>!F.a||e.a===F.a).map(e=>`<option value="${e.c}">${e.c} ${esc(e.n)}</option>`).join(''); $('#fe').value=F.e; }
-function setControls(){ $('#fq').value=F.q; $('#fa').value=F.a; fillEsp(); $('#fo').value=F.o; $('#fx').value=String(F.x); $('#fp').value=F.p; $('#fs').value=F.sort; $('#fsel').checked=F.onlySel; }
+function setControls(){ $('#fq').value=F.q; $('#fa').value=F.a; fillEsp(); $('#fo').value=F.o; $('#fx').value=String(F.x); $('#fp').value=F.p; document.querySelectorAll('#fsv button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.sort)); $('#fx').title=F.sort==='pct'?'El ranking ordena por el % de este examen':''; $('#fsel').checked=F.onlySel; }
 function pgrid(t){
   const cells=[0,1,2,3,4].map(k=>{const p=prioT(t,k); const v=pctT(t,k); return `<div><div class="h">${k===4?'Global':EX[k].n}</div><div class="pc p-${p}" title="${t.compl?'Complementario':fmt(v)}">${t.compl?'—':fmt(v,2).replace(' %','')}</div></div>`;}).join('');
   return `<div class="pgrid">${cells}</div>`;
 }
-function temaHTML(t,subHits){
+function temaHTML(t,subHits,rk){
   const open = OPEN.has(t.c) || (subHits && subHits.some(Boolean));
   let h=`<div class="tema${open?' open':''}" id="t-${t.c}" style="--ac:${t.area.col}"><div class="trow"><input type="checkbox" data-sel="${t.c}" title="Seleccionar solo el tema">
     <button class="caret" data-toggle="${t.c}" title="Ver subtemas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
     <span class="code">${t.c}</span>
-    <div class="tbody"><span class="tname" data-copy="${t.c}" title="Copiar código + nombre">${esc(t.n)}</span>
-      <div class="tmeta">${areaChip(t.area)}<span>${esc(t.esp.n)}</span>${t.compl?'<span class="compl">Complementario</span>':''}<span>· ${t.subs.length} subtemas</span></div></div>
+    <div class="tbody">${rk?`<span class="rank ${rk.n<=3?'top':''}" style="margin-right:8px">${rk.n}</span>`:''}<span class="tname" data-copy="${t.c}" title="Copiar código + nombre">${esc(t.n)}</span>
+      <div class="tmeta">${areaChip(t.area)}<span>${esc(t.esp.n)}</span>${t.compl?'<span class="compl">Complementario</span>':''}<span>· ${t.subs.length} subtemas</span>${rk?`<span class="cum">acumulado ${fmt(rk.cum,1)}</span>`:''}</div></div>
     <div class="tright">${pgrid(t)}<button class="btn sm" data-copyblock="${t.c}" title="Copiar tema + subtemas">☰ Copiar</button><button class="btn sm" data-selall="${t.c}" title="Seleccionar tema y todos sus subtemas">+ Todo</button></div></div>`;
   if(open){
     h+=`<div class="subs">`+t.subs.map((s,i)=>{const hit=subHits&&subHits[i];
@@ -577,7 +624,10 @@ function temaHTML(t,subHits){
 }
 function drawList(){
   const list=filtered(); const nsub=list.reduce((n,r)=>n+(r.subHits?r.subHits.filter(Boolean).length:0),0);
-  $('#fcount').textContent = list.length+' temas'+(nsub?' · '+nsub+' subtemas coinciden':'');
+  const RK = F.sort==='pct'; const kx=+F.x; let cum=0, nr=0; const ranks=new Map();
+  if(RK) list.forEach(r=>{ const v=pctT(r.t,kx); if(v>0){ nr++; cum+=v; ranks.set(r.t.c,{n:nr,cum}); } });
+  const shown=Math.min(SN,list.length); const cumShown = RK ? list.slice(0,shown).reduce((s2,r)=>s2+(pctT(r.t,kx)||0),0) : 0;
+  $('#fcount').textContent = list.length+' temas'+(nsub?' · '+nsub+' subtemas coinciden':'')+(RK?` · los ${shown} mostrados suman ${fmt(cumShown,1)} (${EXNAME(kx)})`:'');
   let h='';
   if(!list.length) h=`<div class="empty">No hay temas con esos filtros.</div>`;
   else {
@@ -585,7 +635,7 @@ function drawList(){
     list.slice(0,SN).forEach(r=>{
       if(F.sort==='code' && r.t.e!==lastE){ if(lastE) h+='</div>'; lastE=r.t.e; const e=r.t.esp;
         h+=`<div class="egroup"><div class="ehead" style="--ac:${e.area.col}">${areaChip(e.area)}<b>${e.c} ${esc(e.n)}</b><span class="code">${fmt(e.g,1)} global</span>${pchip(pE(e.g),true)}</div>`; }
-      h+=temaHTML(r.t,r.subHits);
+      h+=temaHTML(r.t,r.subHits,RK?ranks.get(r.t.c):null);
     });
     if(lastE) h+='</div>';
     if(list.length>SN) h+=`<button class="btn more" data-more="1">Mostrar más (${list.length-SN} restantes)</button>`;
@@ -599,57 +649,188 @@ function jump(code){
   requestAnimationFrame(()=>{const el=document.getElementById('t-'+code); if(el){el.scrollIntoView({block:'center'}); el.classList.add('flash');}});
 }
 
-// =========================================================== RANKING
-let RN=50, RA='';
-function renderRanking(){
-  const el=$('#v-ranking'); const k=PX;
-  const list=D.temas.filter(t=>!t.compl&&(!RA||t.area.c===RA)&&(pctT(t,k)>0)).sort((a,b)=>pctT(b,k)-pctT(a,k));
-  const cum=list.slice(0,RN).reduce((s,t)=>s+pctT(t,k),0);
-  el.innerHTML=`<h2 class="sec stickbox" style="margin-top:0">Ranking de temas · ${EXNAME(k)}
-     <select id="ra" class="btn sm"><option value="">Todas las áreas</option>${D.areas.map(a=>`<option value="${a.c}" ${RA===a.c?'selected':''}>${esc(a.n)}</option>`).join('')}</select>
-     <span class="hint">Los ${Math.min(RN,list.length)} primeros suman ${fmt(cum,1)} ${k===4?'del promedio de los 4 exámenes':'del examen '+EX[k].n}</span></h2>
-     <div class="card fade">${rankRows(list.slice(0,RN),k)}</div>
-     ${list.length>RN?`<button class="btn more" id="rmore">Mostrar más (${list.length-RN} restantes)</button>`:''}`;
-  $('#ra').onchange=e=>{RA=e.target.value; RN=50; renderRanking();};
-  const m=$('#rmore'); if(m) m.onclick=()=>{RN+=100; renderRanking();};
-  syncChecks(); stickLayout();
+// =========================================================== TABLAS CON FILTRO ESTILO EXCEL
+const TB = {};      // id -> {cols, rows, limit, after, rank}
+const FT = {};      // id -> {sort:{k,dir}, f:{k:{set,min,max,q}}}
+const FUNNEL = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>';
+const CARET = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const numIn = s=>{ if(s===''||s==null) return null; const v=parseFloat(String(s).replace(',','.')); return isNaN(v)?null:v; };
+function ftState(id,def){ if(!FT[id]) FT[id]={sort:def||null,f:{}}; return FT[id]; }
+function colActive(f){ return f && (f.set || f.min!=null || f.max!=null || (f.q&&f.q.trim())); }
+function passCol(c,r,f){
+  if(!colActive(f)) return true;
+  const v=c.val(r);
+  if(f.set && !f.set.has(String(c.cat?c.cat(r):v))) return false;
+  if(f.min!=null && !(v>=f.min)) return false;
+  if(f.max!=null && !(v<=f.max)) return false;
+  if(f.q && f.q.trim() && !norm(c.txt?c.txt(r):v).includes(norm(f.q.trim()))) return false;
+  return true;
 }
-
+function ftRows(id, exceptK){
+  const T=TB[id], S=FT[id];
+  let rows=T.rows.filter(r=>T.cols.every(c=> c.k===exceptK || passCol(c,r,S.f[c.k])) && (!T.pre || T.pre(r)));
+  if(S.sort){ const c=T.cols.find(x=>x.k===S.sort.k); if(c){ const sv=c.sort||c.val; const d=S.sort.dir;
+    rows=rows.slice().sort((a,b)=>{const x=sv(a),y=sv(b); return (typeof x==='number'&&typeof y==='number')? d*(x-y) : d*String(x).localeCompare(String(y),'es',{numeric:true});}); } }
+  return rows;
+}
+function ftHTML(id){
+  const T=TB[id], S=FT[id]; const rows=ftRows(id); const lim=T.limit||1e9;
+  let h=`<table class="t ${T.cls||''}"><thead><tr>${T.cols.map(c=>{
+    const act=colActive(S.f[c.k]), so=S.sort&&S.sort.k===c.k;
+    return `<th class="${c.th||''}"><button class="thb ${act?'act':''} ${so?'so':''}" data-ft="${id}" data-k="${c.k}" title="Filtrar y ordenar">${c.l}<span class="ti">${act?FUNNEL:''}${so?(S.sort.dir>0?'↑':'↓'):''}${!act&&!so?CARET:''}</span></button></th>`;}).join('')}</tr></thead><tbody>`;
+  if(!rows.length) h+=`<tr><td colspan="${T.cols.length}" class="empty">Ningún resultado con estos filtros.</td></tr>`;
+  rows.slice(0,lim).forEach((r,i)=>{ h+=`<tr>${T.cols.map(c=>`<td class="${c.td||''}">${c.cell(r,i)}</td>`).join('')}</tr>`; });
+  h+=`</tbody></table>`;
+  if(rows.length>lim) h+=`<button class="btn more" data-ftmore="${id}">Mostrar más (${rows.length-lim} restantes)</button>`;
+  return {h,n:rows.length};
+}
+function ftable(id,cfg){
+  TB[id]=cfg; ftState(id,cfg.defSort);
+  const {h,n}=ftHTML(id); cfg.n=n;
+  return `<div class="card scroll ${cfg.wrapCls||''}" id="ft-${id}">${h}</div>`;
+}
+function ftRefresh(id){
+  const box=document.getElementById('ft-'+id); if(!box) return;
+  const {h,n}=ftHTML(id); box.innerHTML=h; TB[id].n=n; if(TB[id].after) TB[id].after(n); syncChecks();
+}
+function ftSetCat(id,k,v){ const S=FT[id]; S.f[k]=S.f[k]||{}; S.f[k].set = (v===''||v==null)? null : new Set([String(v)]); }
+function ftOne(id,k){ const f=FT[id]&&FT[id].f[k]; return f&&f.set&&f.set.size===1 ? [...f.set][0] : (f&&f.set? '__varios' : ''); }
+function ftClear(id){ FT[id].f={}; FT[id].sort=TB[id].defSort||null; }
+// ---- popover
+const POP=document.createElement('div'); POP.className='fpop'; document.body.appendChild(POP);
+let POPK=null;
+function closePop(){ POP.classList.remove('on'); POPK=null; }
+function openPop(btn){
+  const id=btn.dataset.ft, k=btn.dataset.k, T=TB[id], S=FT[id], c=T.cols.find(x=>x.k===k);
+  if(POPK===id+'|'+k){ closePop(); return; }
+  POPK=id+'|'+k; POP._y=scrollY; const f=S.f[k]||{};
+  const isNum=c.type==='num', isCat=c.type==='cat';
+  let h=`<div class="fp-h">${c.l.replace(/<br>/g,' ')}</div>
+   <div class="fp-sort"><button class="btn sm" data-sort="1">${isNum?'Menor → mayor':'A → Z'}</button><button class="btn sm" data-sort="-1">${isNum?'Mayor → menor':'Z → A'}</button></div>`;
+  if(isCat){
+    const base=ftRows(id,k); const cnt=new Map();
+    base.forEach(r=>{const v=String(c.cat?c.cat(r):c.val(r)); cnt.set(v,(cnt.get(v)||0)+1);});
+    T.rows.forEach(r=>{const v=String(c.cat?c.cat(r):c.val(r)); if(!cnt.has(v)) cnt.set(v,0);});
+    let vals=[...cnt.keys()]; if(c.order) vals.sort((a,b)=>c.order.indexOf(a)-c.order.indexOf(b)); else vals.sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+    const all=!f.set;
+    h+=`${vals.length>8?'<input type="search" class="fp-q" placeholder="Buscar valor…">':''}
+      <label class="fp-it fp-all"><input type="checkbox" data-all ${all?'checked':''}> <span>(Seleccionar todo)</span></label>
+      <div class="fp-list">${vals.map(v=>`<label class="fp-it" data-v="${esc(norm(v))}"><input type="checkbox" data-val="${esc(v)}" ${all||f.set.has(v)?'checked':''}> <span>${esc(v)}</span><em>${cnt.get(v)}</em></label>`).join('')}</div>`;
+  } else if(isNum){
+    h+=`<div class="fp-num"><label>Mínimo<input type="text" inputmode="decimal" data-min value="${f.min??''}" placeholder="—"></label><label>Máximo<input type="text" inputmode="decimal" data-max value="${f.max??''}" placeholder="—"></label></div>${c.unit?`<div class="fp-note">${c.unit}</div>`:''}`;
+  } else {
+    h+=`<input type="search" class="fp-txt" data-q value="${esc(f.q||'')}" placeholder="Contiene…">`;
+  }
+  h+=`<div class="fp-f"><button class="btn sm" data-clear>Limpiar filtro</button><button class="btn sm pri" data-close>Listo</button></div>`;
+  POP.innerHTML=h; POP.dataset.id=id; POP.dataset.k=k; POP.classList.add('on');
+  const r=btn.getBoundingClientRect(); const w=Math.min(290,innerWidth-24);
+  POP.style.width=w+'px'; POP.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px'; POP.style.top=(r.bottom+6)+'px';
+  POP.style.maxHeight=(innerHeight-r.bottom-20)+'px';
+  const q=POP.querySelector('.fp-q,.fp-txt,[data-min]'); if(q && matchMedia('(hover:hover)').matches) q.focus();
+}
+function popApply(){
+  const id=POP.dataset.id,k=POP.dataset.k,S=FT[id]; S.f[k]=S.f[k]||{}; const f=S.f[k];
+  const boxes=[...POP.querySelectorAll('[data-val]')];
+  if(boxes.length){ const on=boxes.filter(b=>b.checked).map(b=>b.dataset.val); f.set = on.length===boxes.length? null : new Set(on); POP.querySelector('[data-all]').checked=!f.set; }
+  const mn=POP.querySelector('[data-min]'); if(mn){ f.min=numIn(mn.value); f.max=numIn(POP.querySelector('[data-max]').value); }
+  const q=POP.querySelector('[data-q]'); if(q) f.q=q.value;
+  ftRefresh(id); markBtn(id,k);
+}
+function markBtn(id,k){ /* el botón se re-renderiza con la tabla */ }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.thb'); if(b){ e.stopPropagation(); openPop(b); return; }
+  const more=e.target.closest('[data-ftmore]'); if(more){ const id=more.dataset.ftmore; TB[id].limit+=150; ftRefresh(id); return; }
+  if(POP.contains(e.target)){
+    const id=POP.dataset.id,k=POP.dataset.k;
+    const s=e.target.closest('[data-sort]'); if(s){ FT[id].sort={k,dir:+s.dataset.sort}; ftRefresh(id); closePop(); return; }
+    if(e.target.closest('[data-clear]')){ delete FT[id].f[k]; ftRefresh(id); closePop(); return; }
+    if(e.target.closest('[data-close]')){ closePop(); return; }
+    return;
+  }
+  if(POP.classList.contains('on')) closePop();
+},true);
+POP.addEventListener('change',e=>{
+  if(e.target.matches('[data-all]')){ POP.querySelectorAll('.fp-list .fp-it:not(.hide) [data-val]').forEach(b=>b.checked=e.target.checked); }
+  popApply();
+});
+POP.addEventListener('input',e=>{
+  if(e.target.matches('.fp-q')){ const q=norm(e.target.value); POP.querySelectorAll('.fp-list .fp-it').forEach(l=>l.classList.toggle('hide',!!q&&!l.dataset.v.includes(q))); return; }
+  if(e.target.matches('[data-min],[data-max],[data-q]')){ clearTimeout(POP._t); POP._t=setTimeout(popApply,250); }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePop(); });
+addEventListener('scroll',()=>{ if(POP.classList.contains('on') && !POP.matches(':hover') && !POP.contains(document.activeElement) && Math.abs(scrollY-(POP._y||0))>60) closePop(); },{passive:true});
+addEventListener('resize',closePop);
 // =========================================================== EXÁMENES
-let XE=store.get('xe','ESS'), XV=store.get('xv','temas'), XN=80, XQ='', XA='';
+let XE=store.get('xe','ESS'), XV=store.get('xv','temas');
+const AREAN = D.areas.reduce((m,a)=>(m[a.n]=a,m),{});
+const EQ = r=> r.m.length>1 ? 'Repartido entre varios temas' : 'Un solo tema del sílabo';
+function examRows(){
+  const rows=D.src.filter(r=>r.x===XE).slice().sort((a,b)=>b.p-a.p);
+  rows.forEach((r,i)=>r.rank=i+1);
+  return rows;
+}
+function examEsp(){
+  const esps={}; D.src.filter(r=>r.x===XE).forEach(r=>{const key=r.a+'|'+r.e; (esps[key]=esps[key]||{a:r.a,e:r.e,p:0,n:0,na:0}); esps[key].p+=r.p; esps[key].n++; if(pT(r.p)==='Alta') esps[key].na++;});
+  const list=Object.values(esps).sort((a,b)=>b.p-a.p); list.forEach((e,i)=>e.rank=i+1); return list;
+}
+const rankCell = r=>`<span class="rank ${r.rank<=3?'top':''}">${r.rank}</span>`;
+const PORDER=['Alta','Media','Baja'];
 function renderExam(){
   const el=$('#v-examenes'); const k=EXI[XE];
-  const rows=D.src.filter(r=>r.x===XE);
-  const esps={}; rows.forEach(r=>{const key=r.a+'|'+r.e; (esps[key]=esps[key]||{a:r.a,e:r.e,p:0,n:0}); esps[key].p+=r.p; esps[key].n++;});
-  const areasN = D.areas.reduce((m,a)=>(m[a.n]=a,m),{});
   let h=`<div class="stickbox mobnone"><h2 class="sec" style="margin-top:4px">Análisis por examen ${seg('ex',EX.map(x=>[x.id,x.n]),XE)} ${seg('xv',[['temas','Temas'],['esp','Especialidades']],XV)}</h2>`;
   if(XV==='esp'){
-    const list=Object.values(esps).sort((a,b)=>b.p-a.p); const max=list[0].p;
-    h+=`<div style="margin:0 2px 8px">${legE}</div></div><div class="card scroll"><table class="t"><thead><tr><th class="n">#</th><th>Área</th><th>Especialidad (como en el análisis)</th><th>% del examen</th><th class="n">Temas</th><th class="n">Prioridad</th></tr></thead><tbody>`+
-      list.map((e,i)=>`<tr><td class="n"><span class="rank ${i<3?'top':''}">${i+1}</span></td><td>${areaChip(areasN[e.a])}</td><td><b>${esc(e.e)}</b></td><td style="min-width:140px">${bar(e.p,max,areasN[e.a].col,fmt(e.p,1),Math.min(i,25))}</td><td class="n">${e.n}</td><td class="n">${pchip(pE(e.p),true)}</td></tr>`).join('')+`</tbody></table></div>`;
-    el.innerHTML=h; stickLayout(); return;
+    const id='xe-'+XE; const list=examEsp(); const max=list[0].p;
+    const cfg={rows:list,defSort:{k:'p',dir:-1},cols:[
+      {k:'rank',l:'#',type:'num',th:'n',td:'n',val:r=>r.rank,cell:rankCell},
+      {k:'a',l:'Área',type:'cat',val:r=>r.a,cell:r=>areaChip(AREAN[r.a])},
+      {k:'e',l:'Especialidad (análisis original)',type:'text',val:r=>r.e,cell:r=>`<b>${esc(r.e)}</b>`},
+      {k:'p',l:'% del examen',type:'num',unit:'En % del examen (ej. 3,5)',val:r=>r.p,cell:(r,i)=>`<div style="min-width:140px">${bar(r.p,max,AREAN[r.a].col,fmt(r.p,1),Math.min(i,25))}</div>`},
+      {k:'n',l:'Temas',type:'num',th:'n',td:'n',val:r=>r.n,cell:r=>r.n},
+      {k:'na',l:'Temas<br>prioridad alta',type:'num',th:'n hm',td:'n hm',val:r=>r.na,cell:r=>r.na?`<b style="color:var(--alta)">${r.na}</b>`:'<span style="color:var(--faint)">0</span>'},
+      {k:'pr',l:'Prioridad',type:'cat',th:'n',td:'n',order:PORDER,val:r=>pE(r.p),cell:r=>pchip(pE(r.p),true)},
+    ],after:n=>{const c=$('#xcount'); if(c) c.textContent=n+' especialidades'; syncTop();}};
+    h+=`<div class="card filters">${topSel(id,'a','Todas las áreas',D.areas.map(a=>a.n))}${topSel(id,'pr','Todas las prioridades',PORDER)}
+       <button class="btn sm" id="xclr">Limpiar filtros</button><span class="count" id="xcount"></span></div>
+       <div style="margin:0 2px 8px">${legE}</div></div>${ftable(id,cfg)}`;
+    el.innerHTML=h; cfg.after(cfg.n); bindTop(id); stickLayout(); return;
   }
-  const q=norm(XQ.trim());
-  const list=rows.filter(r=>(!XA||r.a===XA)&&(!q||norm(r.t+' '+r.e).includes(q)));
-  const max=Math.max(...rows.map(r=>r.p));
-  h+=`<div class="card filters"><input type="search" id="xq" placeholder="Buscar tema del ${EX[k].n}…" value="${esc(XQ)}">
-     <select id="xa"><option value="">Todas las áreas</option>${D.areas.map(a=>`<option ${XA===a.n?'selected':''}>${esc(a.n)}</option>`).join('')}</select>
-     <span class="count">${list.length} temas originales</span></div>
-     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px">${legT}<span style="font-size:12px;color:var(--mute);font-weight:600">"En el sílabo": clic en el código para copiarlo · → para ir al tema</span></div></div>
-     <div class="card scroll"><table class="t wide"><thead><tr><th class="n">#</th><th>Área</th><th class="hm">Especialidad</th><th>Tema (nombre original)</th><th>% del examen</th><th class="n">Prioridad</th><th>En el sílabo</th></tr></thead><tbody>`;
-  list.slice(0,XN).forEach((r,i)=>{
-    const map=r.m.map(([c,f])=>`<div class="map"><a data-copy="${c}" title="Copiar">${c}</a> ${esc(TEMA[c].n)}${f<1?` <span class="fr">(${Math.round(f*100)} %)</span>`:''} <a data-jump="${c}" title="Ir al tema">→</a></div>`).join('');
-    h+=`<tr><td class="n"><span class="rank ${i<3?'top':''}">${i+1}</span></td><td>${areaChip(areasN[r.a])}</td><td class="hm">${esc(r.e)}</td><td><b>${esc(r.t)}</b></td><td style="min-width:120px">${bar(r.p,max,areasN[r.a].col,fmt(r.p),Math.min(i,25))}</td><td class="n">${pchip(pT(r.p))}</td><td style="font-size:12.5px">${map}</td></tr>`;
-  });
-  h+=`</tbody></table></div>${list.length>XN?`<button class="btn more" id="xmore">Mostrar más (${list.length-XN} restantes)</button>`:''}`;
-  el.innerHTML=h; stickLayout();
-  let deb; $('#xq').oninput=e=>{clearTimeout(deb); const v=e.target.value; deb=setTimeout(()=>{XQ=v; XN=80; renderExam(); const i=$('#xq'); i.focus(); i.setSelectionRange(v.length,v.length);},200);};
-  $('#xa').onchange=e=>{XA=e.target.value; XN=80; renderExam();};
-  const m=$('#xmore'); if(m) m.onclick=()=>{XN+=150; renderExam();};
+  const id='xt-'+XE; const rows=examRows(); const max=rows[0].p;
+  const cfg={rows,limit:120,cls:'wide',defSort:{k:'p',dir:-1},cols:[
+    {k:'rank',l:'#',type:'num',th:'n',td:'n',val:r=>r.rank,cell:rankCell},
+    {k:'a',l:'Área',type:'cat',val:r=>r.a,cell:r=>areaChip(AREAN[r.a])},
+    {k:'e',l:'Especialidad',type:'cat',th:'hm',td:'hm',val:r=>r.e,cell:r=>esc(r.e)},
+    {k:'t',l:'Tema (nombre original)',type:'text',val:r=>r.t,cell:r=>`<b>${esc(r.t)}</b>`},
+    {k:'p',l:'% del examen',type:'num',unit:'En % del examen (ej. 0,5)',val:r=>r.p,cell:(r,i)=>`<div style="min-width:120px">${bar(r.p,max,AREAN[r.a].col,fmt(r.p),Math.min(i,25))}</div>`},
+    {k:'pr',l:'Prioridad',type:'cat',th:'n',td:'n',order:PORDER,val:r=>pT(r.p),cell:r=>pchip(pT(r.p))},
+    {k:'m',l:'En el sílabo',type:'cat',cat:EQ,val:r=>r.m.map(([c])=>c+' '+TEMA[c].n).join(' '),sort:r=>r.m[0][0].split('.').map(x=>x.padStart(3,'0')).join('.'),
+      cell:r=>`<div style="font-size:12.5px">${r.m.map(([c,f])=>`<div class="map"><a data-copy="${c}" title="Copiar">${c}</a> ${esc(TEMA[c].n)}${f<1?` <span class="fr">(${Math.round(f*100)} %)</span>`:''} <a data-jump="${c}" title="Ir al tema">→</a></div>`).join('')}</div>`},
+  ],after:n=>{const c=$('#xcount'); if(c) c.textContent=n+' de '+rows.length+' temas'; syncTop();}};
+  cfg.pre = r=>{ const q=norm((XQ[XE]||'').trim()); return !q || norm(r.t+' '+r.e+' '+r.m.map(([c])=>c+' '+TEMA[c].n).join(' ')).includes(q); };
+  const espVals=[...new Set(rows.map(r=>r.e))].sort((a,b)=>a.localeCompare(b,'es'));
+  h+=`<div class="card filters"><input type="search" id="xq" placeholder="Buscar tema del ${EX[k].n}, especialidad o código del sílabo…" value="${esc(XQ[XE]||'')}">
+     ${topSel(id,'a','Todas las áreas',D.areas.map(a=>a.n))}${topSel(id,'e','Todas las especialidades',espVals)}${topSel(id,'pr','Todas las prioridades',PORDER)}
+     ${topSel(id,'m','Toda equivalencia',['Un solo tema del sílabo','Repartido entre varios temas'])}
+     <label class="minp">% mínimo <input type="text" inputmode="decimal" id="xmin" placeholder="0,00" value="${FT[id]&&FT[id].f.p&&FT[id].f.p.min!=null?String(FT[id].f.p.min).replace('.',','):''}"></label>
+     <button class="btn sm" id="xclr">Limpiar filtros</button><span class="count" id="xcount"></span></div>
+     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px">${legT}<span style="font-size:12px;color:var(--mute);font-weight:600">▾ en cada columna para filtrar u ordenar · clic en el código para copiarlo · → para ir al tema</span></div></div>
+     ${ftable(id,cfg)}`;
+  el.innerHTML=h; cfg.after(cfg.n); bindTop(id); stickLayout();
+  let deb; $('#xq').oninput=e=>{clearTimeout(deb); const v=e.target.value; deb=setTimeout(()=>{XQ[XE]=v; TB[id].limit=120; ftRefresh(id);},180);};
+  $('#xmin').oninput=e=>{clearTimeout(deb); deb=setTimeout(()=>{const S=FT[id]; S.f.p=S.f.p||{}; S.f.p.min=numIn(e.target.value); ftRefresh(id);},250);};
+}
+const XQ={};
+function topSel(id,k,all,vals){ return `<select data-top="${k}" data-id="${id}"><option value="">${all}</option><option value="__varios" hidden>Varios valores</option>${vals.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`; }
+function syncTop(){ document.querySelectorAll('select[data-top]').forEach(s=>{ s.value=ftOne(s.dataset.id,s.dataset.top); });
+  const mi=$('#xmin'); if(mi && document.activeElement!==mi){ const id=mi.closest('section').querySelector('select[data-top]').dataset.id; const f=FT[id]&&FT[id].f.p; mi.value=f&&f.min!=null?String(f.min).replace('.',','):''; } }
+function bindTop(id){
+  document.querySelectorAll(`select[data-top][data-id="${id}"]`).forEach(s=>s.onchange=()=>{ ftSetCat(id,s.dataset.top,s.value); if(TB[id].limit) TB[id].limit=120; ftRefresh(id); });
+  const c=$('#xclr'); if(c) c.onclick=()=>{ ftClear(id); XQ[XE]=''; const q=$('#xq'); if(q) q.value=''; ftRefresh(id); };
+  syncTop();
 }
 
 renderTray();
-go(['panel','silabo','ranking','examenes'].includes(VIEW)?VIEW:'panel');
+if(VIEW==='ranking'){VIEW='silabo'; F.sort='pct';}
+go(['panel','silabo','examenes'].includes(VIEW)?VIEW:'panel');
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
