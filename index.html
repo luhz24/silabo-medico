@@ -255,6 +255,128 @@ th.n .thb{justify-content:center}
 .minp{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute)}
 .minp input{width:70px;padding:7px 8px;border:1px solid var(--line);border-radius:10px;background:var(--band);outline:none}
 .minp input:focus{border-color:var(--accent)}
+/* ---------- nuevos */
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fmore{display:none;flex-basis:100%;gap:8px;flex-wrap:wrap;align-items:center;padding-top:8px;border-top:1px dashed var(--line)}
+.fmore.on{display:flex;animation:open .3s var(--ease)}
+.nbadge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;padding:0 5px}
+.cv{opacity:.6}
+.btn.xl{display:inline-flex;align-items:center;gap:6px;color:#15803D;border-color:color-mix(in srgb,#16A34A 35%,var(--line))}
+.btn.xl:hover{color:#15803D;background:color-mix(in srgb,#16A34A 10%,transparent)}
+.pgrid>div{transition:opacity .2s}
+.pgrid>div.dim{opacity:.38}
+.pgrid>div.on .pc{box-shadow:0 0 0 2px currentColor inset}
+.pgrid>div.on .h{color:var(--ink)}
+.tdone{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px 3px 4px;font-size:12px;font-weight:750;color:var(--mute);cursor:pointer;transition:.2s}
+.tdone .mr{width:18px;height:18px;border-radius:50%;background:conic-gradient(#22C55E var(--p),color-mix(in srgb,var(--line) 80%,transparent) 0);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+.tdone:hover{border-color:#22C55E;color:#16A34A}
+.tdone.full{background:color-mix(in srgb,#22C55E 14%,transparent);border-color:color-mix(in srgb,#22C55E 50%,transparent);color:#16A34A}
+.dn{width:22px;height:22px;border-radius:50%;border:1.6px solid var(--faint);background:none;color:transparent;font-size:12px;font-weight:900;cursor:pointer;display:grid;place-items:center;padding:0;transition:.2s var(--ease)}
+.dn:hover{border-color:#22C55E;color:#22C55E}
+.dn.on{background:#22C55E;border-color:#22C55E;color:#fff;transform:scale(1.05)}
+.srow{grid-template-columns:22px 24px 74px 1fr auto}
+.srow.isdone .sn{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,#22C55E 70%,transparent)}
+.eprog{display:inline-block;width:70px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden;margin-left:auto}
+.eprog i{display:block;height:100%;background:#22C55E;border-radius:9px;transition:width .4s var(--ease)}
+.epw{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.covw{display:grid;gap:12px;margin-top:10px}
+svg.cov{width:100%;height:auto;overflow:visible}
+.cov .gl{stroke:var(--line);stroke-width:1}
+.cov .ax{fill:var(--faint);font-size:11px;font-weight:600}
+.cov .cline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease) .2s forwards;vector-effect:non-scaling-stroke}
+.cov .carea{opacity:0;animation:fadein 1s ease .9s forwards}
+.cov .dl2{stroke-width:1.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.cov .cmk{opacity:0;animation:fadein .5s ease forwards;animation-delay:calc(1.3s + var(--i)*200ms)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.cvls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cvl{border-left:3px solid var(--c);padding:2px 10px}
+.cvl b{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px}
+.cvl span{font-size:11.5px;color:var(--mute);font-weight:600}
+.avw{display:flex;gap:18px;align-items:center;margin:14px 0 8px}
+.avs{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+.avs b{color:var(--ink);font-size:15px}
+.avw2{margin-top:4px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,#22C55E 12%,transparent);color:var(--ink)}
+.avw2 b{color:#16A34A}
+.avareas .ln{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:5px 0;font-size:12px;color:var(--mute);font-weight:650}
+.avb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.avb label.btn{cursor:pointer}
+.heat td,.heat th{padding:8px 10px}
+.heat th{position:static}
+.heat th.hsel{color:var(--accent)}
+.hdot{width:10px;height:34px;border-radius:6px;background:var(--ac);flex:none}
+.am{color:var(--mute);font-size:12px;font-weight:600}
+.hc{display:inline-block;min-width:74px;padding:8px 10px;border-radius:10px;font-weight:750;font-size:13px;background:color-mix(in srgb,var(--ac) var(--a),transparent);color:var(--ink);animation:up .5s var(--ease) both;animation-delay:calc(var(--i)*25ms)}
+.hc.hsel{box-shadow:0 0 0 2px var(--accent)}
+.cmph{padding:10px 14px;font-size:12.5px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}
+.cmr{display:grid;grid-template-columns:22px 64px minmax(0,1fr) auto 28px;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);animation:up .4s var(--ease) both;animation-delay:calc(var(--i)*25ms)}
+.cmr:last-child{border-bottom:0}
+.cmr:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.cmr.selected{background:var(--sel)}
+.cmx{display:grid;grid-template-columns:repeat(4,58px);gap:4px;text-align:center}
+.cmx .h{font-size:10px;color:var(--faint);font-weight:700}
+.cmx .pc{font-size:12px;font-weight:750;border-radius:7px;padding:2px 0}
+.jmp{cursor:pointer;color:var(--accent);font-weight:800;text-align:center;border-radius:8px;padding:4px}
+.jmp:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .cvls{grid-template-columns:repeat(2,1fr)}
+  .srow{grid-template-columns:22px 24px 60px 1fr}
+  .cmr{grid-template-columns:22px minmax(0,1fr) 28px}
+  .cmr .code{display:none}
+  .cmr .cmx{grid-column:2/4;grid-template-columns:repeat(4,1fr)}
+  .avareas .ln{grid-template-columns:96px 1fr}
+  .heat{min-width:560px}
+  .heat .am{display:none}
+  .heat td:first-child b{white-space:nowrap}
+  .epw .code{display:none}
+  .tray{flex-wrap:wrap;justify-content:center}
+}
+.msb{display:inline-flex;align-items:center;gap:6px;padding:8px 10px 8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--band);cursor:pointer;font-size:13.5px;max-width:100%;transition:.18s}
+.msb span{color:var(--mute);font-weight:600}
+.msb b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.msb svg{opacity:.6;flex:none;transition:transform .2s}
+.msb:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.msb.open svg{transform:rotate(180deg)}
+.msb.act{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.msb.act b{color:var(--accent)}
+.fgroup{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl{font-size:12px;font-weight:700;color:var(--mute)}
+.fbreak{flex-basis:100%;height:0;border-top:1px dashed var(--line);margin:2px 0}
+.togs{display:inline-flex;gap:4px;flex-wrap:wrap}
+.tog{border:1px solid var(--line);background:var(--band);border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--mute);transition:.2s}
+.tog.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.tog:not(.on):hover{color:var(--ink);border-color:var(--accent)}
+.filters select#cA,.filters select#cB{padding:7px 10px}
+table.mtx{width:100%;border-collapse:separate;border-spacing:5px;margin-top:8px}
+.mtx th{font-size:11px;color:var(--mute);font-weight:750;text-align:center;padding:2px}
+.mtx tbody th{text-align:right;padding-right:6px}
+.mtx td{text-align:center;border-radius:10px;padding:8px 4px;background:color-mix(in srgb,var(--accent) var(--r),var(--band));animation:up .5s var(--ease) both}
+.mtx td b{display:block;font-size:15px}
+.mtx td span{font-size:10.5px;color:var(--ink2);font-weight:600}
+.mtx td.dg{background:var(--band)}
+.mtx td.dg b{color:var(--alta)}
+svg.scat{width:100%;height:auto;margin-top:6px}
+.scat .gl{stroke:var(--line)} .scat .ax{fill:var(--faint);font-size:10px;font-weight:600} .scat .axl{fill:var(--mute);font-size:11px;font-weight:700}
+.scat .diag{stroke:var(--faint);stroke-dasharray:5 5}
+.scat .dot{opacity:.22;cursor:pointer;animation:fadein .6s ease both;animation-delay:calc(var(--i)*12ms)}
+.scat .dot.on{opacity:.95;stroke:var(--card);stroke-width:1}
+.scat .dot:hover{opacity:1;r:6}
+.cks{display:grid;gap:10px;margin-top:12px}
+.ck{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:12px;background:var(--band);animation:up .5s var(--ease) both;animation-delay:calc(var(--i)*80ms)}
+.ck b{font-size:22px;font-weight:800;letter-spacing:-.5px;min-width:70px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ck span{font-size:12.5px;color:var(--mute);font-weight:600}
+#v-comparar .cmr{grid-template-columns:22px 64px minmax(0,1fr) auto 110px 28px}
+.cmx>div.dim{opacity:.35}
+.met{text-align:right}
+.met b{display:block;font-size:15px;font-weight:800}
+.met span{font-size:11px;color:var(--mute);font-weight:600}
+.met.pa b{color:#2563EB} .met.pb b{color:#DB2777}
+@media (max-width:760px){
+  #v-comparar .cmr{grid-template-columns:22px minmax(0,1fr) 28px}
+  #v-comparar .cmr .met{grid-column:2/4;text-align:left;display:flex;gap:8px;align-items:baseline}
+  .ck b{font-size:18px}
+}
 .hide{display:none!important}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}}
@@ -302,17 +424,20 @@ th.n .thb{justify-content:center}
     <button data-v="panel" class="on">Panel</button>
     <button data-v="silabo">Sílabo</button>
     <button data-v="examenes">Exámenes</button>
+    <button data-v="comparar">Comparar</button>
   </nav><div class="hx" id="hx"><span>Distribución</span><div class="seg" data-seg="gx"></div></div></div>
 </header>
 <main>
   <section id="v-panel"></section>
   <section id="v-silabo" class="hide"></section>
   <section id="v-examenes" class="hide"></section>
+  <section id="v-comparar" class="hide"></section>
 </main>
 <div class="tray" id="tray">
   <span class="n" id="trayN"></span>
   <button class="btn sm" id="trayView">Ver</button>
   <button class="btn sm pri" id="trayCopy">Copiar</button>
+  <button class="btn sm" id="trayExp">Exportar</button>
   <button class="btn sm" id="trayClear">Limpiar</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -385,8 +510,9 @@ function selTemaAll(t){ const all=[t.c,...t.subs.map(s=>s.c)].every(c=>SEL.has(c
   [t.c,...t.subs.map(s=>s.c)].forEach(c=> all?SEL.delete(c):SEL.add(c)); saveSel(); syncChecks();
   toast(all?'Tema y subtemas quitados de la selección':'Tema y '+t.subs.length+' subtemas seleccionados'); }
 function syncChecks(){
-  document.querySelectorAll('input[data-sel]').forEach(cb=>{const on=SEL.has(cb.dataset.sel); cb.checked=on; const r=cb.closest('.trow,.srow,.rk'); if(r) r.classList.toggle('selected',on);});
+  document.querySelectorAll('input[data-sel]').forEach(cb=>{const on=SEL.has(cb.dataset.sel); cb.checked=on; const r=cb.closest('.trow,.srow,.rk,.cmr'); if(r) r.classList.toggle('selected',on);});
 }
+$('#trayExp').onclick=()=>exportSel();
 $('#trayCopy').onclick=()=>copy(selText(),'Copiados '+SEL.size+' elementos');
 $('#trayClear').onclick=()=>{SEL.clear(); saveSel(); syncChecks(); toast('Selección vacía');};
 $('#trayView').onclick=()=>{ F.onlySel=true; go('silabo'); };
@@ -397,10 +523,10 @@ const rendered = {};
 function go(v){
   VIEW=v; store.set('view',v);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  ['panel','silabo','examenes'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
-  ({panel:renderPanel,silabo:renderSilabo,examenes:renderExam})[v]();
+  ['panel','silabo','examenes','comparar'].forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));
+  ({panel:renderPanel,silabo:renderSilabo,examenes:renderExam,comparar:renderCmp})[v]();
   const sec=$('#v-'+v); sec.classList.remove('fade'); void sec.offsetWidth; sec.classList.add('fade');
-  $('#hx').classList.toggle('hide',v!=='panel'); drawHX(); moveInd(); stickLayout(); window.scrollTo(0,0);
+  $('#hx').classList.toggle('hide',v==='examenes'||v==='comparar'); $('#hx>span').textContent=v==='silabo'?'Examen':'Distribución'; drawHX(); moveInd(); stickLayout(); window.scrollTo(0,0);
 }
 function drawHX(){ $('#hx .seg').innerHTML=EXOPTS.map(([v,l])=>`<button data-v="${v}" class="${v===PX?'on':''}">${l}</button>`).join(''); }
 function stickLayout(){
@@ -428,6 +554,7 @@ const EXOPTS = [[4,'Global'],[0,'EsSalud'],[1,'ENAM'],[2,'ENARM'],[3,'MIR']];
 const legT = `<span class="legend"><span class="chip p-Alta">Alta ≥ 0,70 %</span><span class="chip p-Media">Media 0,35–0,69 %</span><span class="chip p-Baja">Baja &lt; 0,35 %</span></span>`;
 const legE = `<span class="legend"><span class="chip p-Alta">Alta ≥ 5 %</span><span class="chip p-Media">Media 3,5–4,9 %</span><span class="chip e-Baja">Baja &lt; 3,5 %</span></span>`;
 
+const MSG = {};
 // =========================================================== PANEL
 let PX = store.get('px',4); let PA = store.get('pa','');
 const ICON = {
@@ -436,7 +563,9 @@ const ICON = {
   tema:'<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',
   sub:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
   alta:'<path d="m3 17 6-6 4 4 8-8M14 7h7v7"/>',
-  comp:'<path d="M12 5v14M5 12h14"/>'
+  comp:'<path d="M12 5v14M5 12h14"/>',
+  cov:'<path d="M3 20h18M5 16l4-6 4 3 6-8"/>',
+  star:'<path d="M20 6 9 17l-5-5"/>'
 };
 const svgI = p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 function donut(segs,size,sw,big,small,gid){
@@ -475,51 +604,142 @@ function renderPanel(){
   const mx = (arr,f)=>arr.reduce((b2,x)=>f(x)>f(b2)?x:b2,arr[0]);
   const tA=mx(D.areas,val), tE=mx(D.esp,val), tT=mx(D.temas.filter(t=>!t.compl),t=>pctT(t,k));
   const de = k===4?'del promedio':'del examen';
+  const cov = coverage(k);
   const kp=[
     {l:'Temas que aparecen',v:pres,d:0,u:'',s:`de ${D.temas.length} temas del sílabo`,c:'#0D9488',ic:'tema'},
     {l:'Temas de prioridad alta',v:alta.length,d:0,u:'',s:`${subAlta} subtemas por estudiar`,c:'#16A34A',ic:'alta'},
     {l:'Peso de los temas de prioridad alta',v:pesoAlta,d:1,u:' %',s:`${de}, con solo ${alta.length} temas`,c:'#7C3AED',ic:'sub'},
+    {l:'Temas para cubrir el 50 %',v:cov.th[50],d:0,u:'',s:`los de mayor peso, ${de}`,c:'#0EA5E9',ic:'cov'},
     {l:'Área con más peso',v:val(tA),d:1,u:' %',s:tA.n,c:tA.col,ic:'area'},
     {l:'Especialidad con más peso',v:val(tE),d:1,u:' %',s:`${tE.c} ${tE.n}`,c:'#2563EB',ic:'esp'},
     {l:'Tema con más peso',v:pctT(tT,k),d:2,u:' %',s:`${tT.c} ${tT.n}`,c:'#EA580C',ic:'comp',copy:tT.c},
+    {l:'Peso que ya cubriste',v:avanceStats(k).w,d:1,u:' %',s:`${de} · ${DONE.size.toLocaleString('es')} de ${Object.keys(SUB).length.toLocaleString('es')} subtemas estudiados`,c:'#DB2777',ic:'star'},
   ];
   let h=`<div class="kpis fade">${kp.map((x,i)=>`<div class="card kpi lift" style="--c:${x.c};--i:${i}"><div class="ic">${svgI(ICON[x.ic])}</div><div class="l">${x.l}</div><div class="v" data-count="${x.v}" data-dec="${x.d}" data-suf="${x.u}">0</div><div class="ks" title="${esc(x.s)}"${x.copy?` data-copy="${x.copy}"`:''}>${esc(x.s)}</div></div>`).join('')}</div>`;
   h+=`<h2 class="sec">Distribución · ${EXNAME(k)} <span class="hint">${D.areas.length} áreas · ${D.esp.length} especialidades · ${D.temas.length} temas · ${Object.keys(SUB).length.toLocaleString('es')} subtemas · ${D.temas.filter(t=>t.compl).length} complementarios</span></h2>`;
-  // donut áreas
+  // donuts
   const asegs=D.areas.map(a=>({v:val(a),c:a.col,l:a.n,t:fmt(val(a),1)}));
   const ntem = a=>D.temas.filter(t=>t.area===a).length;
   h+=`<div class="hero fade"><div class="card hcard" data-dbox style="--i:0"><h3>Peso por área</h3><div class="hs">${k===4?'Promedio de los 4 exámenes':'% del examen '+EX[k].n}</div>
       <div class="dwrap">${donut(asegs,200,30,'100 %',EXNAME(k),'a')}<div class="dleg">${D.areas.map((a,i)=>`<div class="dl" data-k="${i}" data-big="${fmt(val(a),1)}" data-small="${esc(a.n)}" style="--c:${a.col}"><i></i><span><b>${esc(a.n)}</b> <span class="sm">· ${ntem(a)} temas</span></span><b>${fmt(val(a),1)}</b></div>`).join('')}</div></div></div>`;
-  // donut prioridades
   const pc={Alta:0,Media:0,Baja:0}; D.temas.forEach(t=>pc[prioT(t,k)]++);
   const PCOL={Alta:'#22C55E',Media:'#F59E0B',Baja:'#94A3B8'}, PDESC={Alta:'≥ 0,70 %',Media:'0,35–0,69 %',Baja:'< 0,35 %'};
   const psegs=['Alta','Media','Baja'].map(p=>({v:pc[p],c:PCOL[p],l:p,t:pc[p]+' temas'}));
   h+=`<div class="card hcard" data-dbox style="--i:1"><h3>Prioridad de los temas</h3><div class="hs">Según el % ${k===4?'global':'en '+EX[k].n}</div>
       <div class="dwrap">${donut(psegs,180,26,String(D.temas.length),'temas','p')}<div class="dleg">${['Alta','Media','Baja'].map((p,i)=>`<div class="dl" data-k="${i}" data-big="${pc[p]}" data-small="${p}" style="--c:${PCOL[p]}"><i></i><span><b>${p}</b> <span class="sm">${PDESC[p]}</span></span><b>${pc[p]} <span class="sm">(${Math.round(pc[p]/D.temas.length*100)} %)</span></b></div>`).join('')}</div></div></div></div>`;
-  // áreas
+  // cobertura + avance
+  h+=`<div class="hero fade" style="margin-top:14px"><div class="card hcard" style="--i:0"><h3>Curva de cobertura</h3><div class="hs">Cuánto ${de} cubres estudiando los temas de mayor a menor peso</div>${covSVG(cov)}</div>
+      <div class="card hcard" style="--i:1">${avanceHTML(k)}</div></div>`;
+  // mapa de calor
   const amax=Math.max(...D.areas.flatMap(a=>[...a.p,a.g]));
-  h+=`<h2 class="sec">Áreas en cada examen</h2><div class="areagrid fade">`;
+  const cols=[...EX.map(x=>[x.k,x.n]),[4,'Global']];
+  h+=`<h2 class="sec">Áreas en cada examen <span class="hint">Más intenso = más peso</span></h2>
+    <div class="card scroll fade"><table class="t heat"><thead><tr><th>Área</th>${cols.map(([ck,cn])=>`<th class="n ${ck===k?'hsel':''}">${cn}</th>`).join('')}</tr></thead><tbody>`;
   D.areas.forEach((a,ai)=>{
-    h+=`<div class="card ablock lift" style="--ac:${a.col};--i:${ai}"><div class="ah">${ring(val(a),amax,a.col,58,7,fmt(val(a),0).replace(' %','%'))}<div><h3>${a.c}. ${esc(a.n)}</h3><div class="am">${D.esp.filter(e=>e.area===a).length} especialidades · ${ntem(a)} temas</div></div></div>`;
-    EX.forEach(x=>h+=`<div class="ln ${k===x.k?'on':''}" style="--i:${x.k}"><span>${x.n}</span>${bar(a.p[x.k],amax,a.col,fmt(a.p[x.k],1),ai+x.k)}</div>`);
-    h+=`<div class="ln ${k===4?'on':''}"><span>Global</span>${bar(a.g,amax,a.col,fmt(a.g,1),ai+4)}</div></div>`;
+    h+=`<tr><td><div style="display:flex;align-items:center;gap:10px"><span class="hdot" style="--ac:${a.col}"></span><div><b>${a.c}. ${esc(a.n)}</b><div class="am">${D.esp.filter(e=>e.area===a).length} especialidades · ${ntem(a)} temas</div></div></div></td>`+
+      cols.map(([ck],ci)=>{const v=ck===4?a.g:a.p[ck]; const pct=Math.round(12+v/amax*78);
+        return `<td class="n"><span class="hc ${ck===k?'hsel':''}" style="--ac:${a.col};--a:${pct}%;--i:${ai*5+ci}">${fmt(v,1)}</span></td>`;}).join('')+`</tr>`;
   });
-  h+=`</div>`;
+  h+=`</tbody></table></div>`;
+  // comparador
   // especialidades
   const rk=D.esp.slice().sort((x,y)=>val(y)-val(x)); rk.forEach((e,i)=>e.rank=i+1);
   const maxE=Math.max(...D.esp.map(val)); const id='pe';
   const cfg={rows:D.esp,defSort:{k:'sel',dir:-1},cols:[
-    {k:'rank',l:'#',type:'num',th:'n',td:'n',val:e=>e.rank,cell:e=>`<span class="rank ${e.rank<=3?'top':''}">${e.rank}</span>`},
-    {k:'a',l:'Área',type:'cat',order:D.areas.map(a=>a.n),val:e=>e.area.n,cell:e=>areaChip(e.area)},
-    {k:'e',l:'Especialidad',type:'text',val:e=>e.n,txt:e=>e.c+' '+e.n,cell:e=>`<b>${esc(e.n)}</b> <span class="code">${e.c}</span>`},
-    ...EX.map(x=>({k:'x'+x.k,l:x.n,type:'num',unit:'En % del examen',th:'hm n',td:'hm n',val:e=>e.p[x.k],cell:e=>fmt(e.p[x.k],1)})),
-    {k:'sel',l:'% '+EXNAME(k),type:'num',unit:'En %',val:e=>val(e),cell:(e,i)=>`<div style="min-width:150px">${bar(val(e),maxE,e.area.col,fmt(val(e),1),Math.min(i,25))}</div>`},
+    {k:'rank',l:'#',th:'n',td:'n',val:e=>e.rank,cell:e=>`<span class="rank ${e.rank<=3?'top':''}">${e.rank}</span>`},
+    {k:'a',l:'Área',order:D.areas.map(a=>a.n),val:e=>e.area.n,cell:e=>areaChip(e.area)},
+    {k:'e',l:'Especialidad',val:e=>e.n,cell:e=>`<b>${esc(e.n)}</b> <span class="code">${e.c}</span>`},
+    ...EX.map(x=>({k:'x'+x.k,l:x.n,type:'num',th:'hm n',td:'hm n',val:e=>e.p[x.k],cell:e=>fmt(e.p[x.k],1)})),
+    {k:'sel',l:'% '+EXNAME(k),type:'num',val:e=>val(e),cell:(e,i)=>`<div style="min-width:150px">${bar(val(e),maxE,e.area.col,fmt(val(e),1),Math.min(i,25))}</div>`},
     {k:'nt',l:'Temas',type:'num',th:'n hm',td:'n hm',val:e=>e.nt,cell:e=>e.nt},
-    {k:'pr',l:'Prioridad',type:'cat',order:PORDER,th:'n',td:'n',val:e=>pE(val(e)),cell:e=>pchip(pE(val(e)),true)},
-  ],after:n=>{const c=$('#pcount'); if(c) c.textContent=n+' de '+D.esp.length; syncTop();}};
-  h+=`<h2 class="sec stickbox">Especialidades del sílabo · ${EXNAME(k)} ${topSel(id,'a','Todas las áreas',D.areas.map(a=>a.n)).replace('<select','<select class="btn sm"')} ${legE} <span class="hint" id="pcount"></span></h2>`;
+    {k:'pr',l:'Prioridad',order:PORDER,th:'n',td:'n',val:e=>pE(val(e)),cell:e=>pchip(pE(val(e)),true)},
+  ],after:n=>{const c=$('#pcount'); if(c) c.textContent=n+' de '+D.esp.length;}};
+  h+=`<div class="stickbox"><h2 class="sec" style="margin:8px 0 8px">Especialidades del sílabo · ${EXNAME(k)} ${legE}</h2>
+     <div class="card filters">${msBtn(id,'a','Área','áreas')}${msBtn(id,'pr','Prioridad','prioridades')}<button class="btn sm" id="pclr">Limpiar filtros</button><button class="btn sm xl" data-ftexport="pe" data-name="Especialidades_${EXNAME(k)}">${XLI} Exportar a Excel</button><span class="count" id="pcount"></span></div></div>`;
   h+=ftable(id,cfg);
-  el.innerHTML=h; countUp(el); syncChecks(); TB.pe.after(TB.pe.n); bindTop('pe'); stickLayout();
+  el.innerHTML=h; countUp(el); syncChecks(); TB.pe.after(TB.pe.n); msPaint(); stickLayout();
+  $('#pclr').onclick=()=>{ ftClear('pe'); ftRefresh('pe'); toast('Filtros restablecidos'); };
+}
+// ---- cobertura
+function coverage(k){
+  const v=D.temas.filter(t=>!t.compl&&(pctT(t,k)||0)>0).map(t=>pctT(t,k)).sort((a,b)=>b-a);
+  const tot=v.reduce((s,x)=>s+x,0)||1; let c=0; const pts=[[0,0]];
+  v.forEach((x,i)=>{c+=x; pts.push([i+1,c/tot*100]);});
+  const th={}; [50,70,90].forEach(p=>{th[p]=pts.findIndex(q=>q[1]>=p-1e-9);});
+  return {pts,n:v.length,th};
+}
+function covSVG(cov){
+  const W=600,H=250,L=38,R=14,T=14,B=30, n=cov.n;
+  const X=i=>L+(W-L-R)*i/n, Y=p=>T+(H-T-B)*(1-p/100);
+  const d=cov.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  const area=d+` L${X(n)} ${Y(0)} L${X(0)} ${Y(0)} Z`;
+  const MC={50:'#22C55E',70:'#F59E0B',90:'#EF4444'};
+  let g=`<svg class="cov" viewBox="0 0 ${W} ${H}" role="img" aria-label="Curva de cobertura">
+    <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>`;
+  [0,25,50,75,100].forEach(p=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(p)}" y2="${Y(p)}" class="gl"/><text x="${L-6}" y="${Y(p)+4}" class="ax" text-anchor="end">${p}%</text>`);
+  [0,Math.round(n/4),Math.round(n/2),Math.round(3*n/4),n].forEach(i=>g+=`<text x="${X(i)}" y="${H-10}" class="ax" text-anchor="middle">${i}</text>`);
+  g+=`<path d="${area}" fill="url(#cg)" class="carea"/><path d="${d}" class="cline" pathLength="1"/>`;
+  [50,70,90].forEach((p,j)=>{const i=cov.th[p]; g+=`<g class="cmk" style="--i:${j}"><line x1="${X(i)}" x2="${X(i)}" y1="${Y(p)}" y2="${Y(0)}" stroke="${MC[p]}" class="dl2"/><line x1="${L}" x2="${X(i)}" y1="${Y(p)}" y2="${Y(p)}" stroke="${MC[p]}" class="dl2"/><circle cx="${X(i)}" cy="${Y(p)}" r="5" fill="${MC[p]}"/></g>`;});
+  g+=`</svg>`;
+  const leg=[50,70,90].map(p=>`<div class="cvl" style="--c:${MC[p]}"><b>${cov.th[p]}</b><span>temas para el ${p} %</span></div>`).join('');
+  return `<div class="covw">${g}<div class="cvls">${leg}<div class="cvl" style="--c:var(--faint)"><b>${cov.n}</b><span>temas con preguntas</span></div></div></div>`;
+}
+// ---- comparador
+// ---- (comparador movido a la pestaña Comparar)
+// ---- mi avance
+const DONE = new Set(store.get('done',[]).filter(c=>SUB[c]));
+const saveDone=()=>store.set('done',[...DONE]);
+const tDone = t=>t.subs.filter(s=>DONE.has(s.c)).length;
+function avanceStats(k){
+  const tot=Object.keys(SUB).length; const done=DONE.size;
+  let wTot=0,wDone=0; D.temas.forEach(t=>{const v=pctT(t,k)||0; wTot+=v; wDone+=v*tDone(t)/t.subs.length;});
+  const areas=D.areas.map(a=>{const ts=D.temas.filter(t=>t.area===a); const n=ts.reduce((s,t)=>s+t.subs.length,0), d=ts.reduce((s,t)=>s+tDone(t),0); return {a,n,d};});
+  const temasDone=D.temas.filter(t=>tDone(t)===t.subs.length).length;
+  return {tot,done,w:wTot?wDone/wTot*100:0,areas,temasDone};
+}
+function avanceHTML(k){
+  const s=avanceStats(k); const pc=s.done/s.tot*100;
+  return `<h3>Mi avance de estudio</h3><div class="hs">Marca subtemas como estudiados en la pestaña Sílabo (✓). Se guarda en este dispositivo.</div>
+   <div class="avw">${ring(pc,100,'#22C55E',112,12,pc.toFixed(pc<10?1:0).replace('.',',')+'%')}
+     <div class="avs"><div><b>${s.done.toLocaleString('es')}</b> de ${s.tot.toLocaleString('es')} subtemas</div><div><b>${s.temasDone}</b> temas completos</div>
+     <div class="avw2"><b>${s.w.toFixed(1).replace('.',',')} %</b> ${k===4?'del peso promedio':'del examen '+EX[k].n} ya cubierto</div></div></div>
+   <div class="avareas">${s.areas.map((x,i)=>`<div class="ln"><span>${esc(x.a.n)}</span>${bar(x.d,x.n,x.a.col,Math.round(x.d/x.n*100)+' %',i)}</div>`).join('')}</div>
+   <div class="avb"><button class="btn sm" id="avExp">Guardar copia del avance</button><label class="btn sm">Restaurar copia<input type="file" id="avImp" accept=".json,application/json" hidden></label></div>`;
+}
+function toggleDoneSub(c){ DONE.has(c)?DONE.delete(c):DONE.add(c); saveDone(); paintDone(SUB[c].t); }
+function toggleDoneTema(t){ const all=tDone(t)===t.subs.length; t.subs.forEach(s=>all?DONE.delete(s.c):DONE.add(s.c)); saveDone(); paintDone(t); toast(all?'Tema marcado como pendiente':'Tema marcado como estudiado'); }
+function donePill(t){ const d=tDone(t), n=t.subs.length; return `<button class="tdone ${d===n?'full':d?'part':''}" data-donetema="${t.c}" title="${d===n?'Marcar tema como pendiente':'Marcar todo el tema como estudiado'}"><span class="mr" style="--p:${d/n*100}%"></span>${d}/${n}</button>`; }
+function epHTML(ed,en){ return `<span class="eprog" title="Subtemas estudiados"><i style="width:${en?ed/en*100:0}%"></i></span><span class="code">${ed}/${en} estudiados</span>`; }
+function paintDone(t){
+  const ets=D.temas.filter(x=>x.esp===t.esp); document.querySelectorAll(`[data-ep="${t.esp.c}"]`).forEach(x=>x.innerHTML=epHTML(ets.reduce((a,x2)=>a+tDone(x2),0),ets.reduce((a,x2)=>a+x2.subs.length,0)));
+  document.querySelectorAll(`[data-donetema="${t.c}"]`).forEach(b=>b.outerHTML=donePill(t));
+  t.subs.forEach(s=>document.querySelectorAll(`[data-done="${s.c}"]`).forEach(b=>{b.classList.toggle('on',DONE.has(s.c)); b.closest('.srow')&&b.closest('.srow').classList.toggle('isdone',DONE.has(s.c));}));
+}
+// ---- exportar (CSV para Excel)
+const XLI='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>';
+function download(name,text,type){ const b=new Blob([text],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); }
+function csv(name,rows){
+  const cell=v=>{ if(v==null) return ''; if(typeof v==='number') return String(+v.toFixed(4)).replace('.',','); const s=String(v); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  download(name.replace(/[^\wÁÉÍÓÚáéíóúñÑ.-]+/g,'_')+'.csv','﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+  toast('Descargado: '+name+'.csv');
+}
+const strip=s=>String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+function ftExport(id,name){
+  const T=TB[id]; const cols=T.cols; const rows=ftRows(id);
+  csv(name,[cols.map(c=>strip(c.l)), ...rows.map(r=>cols.map(c=>c.exp?c.exp(r):c.val(r)))]);
+}
+function temaCols(t){ return [...EX.map(x=>t.compl?null:t.p[x.k]), t.compl?null:t.g, ...[0,1,2,3,4].map(i=>prioT(t,i))]; }
+const TEMAHEAD=['% EsSalud','% ENAM','% ENARM','% MIR','% Global','Prioridad EsSalud','Prioridad ENAM','Prioridad ENARM','Prioridad MIR','Prioridad global'];
+function exportSilabo(){
+  const list=filtered(); const rows=[['Código tema','Área','Especialidad','Tema','Código subtema','Subtema','Origen',...TEMAHEAD,'Estudiado']];
+  list.forEach(({t})=>t.subs.forEach(s=>rows.push([t.c,t.area.n,t.esp.n,t.n,s.c,s.n,t.compl?'Complementario':'Examen',...temaCols(t),DONE.has(s.c)?'Sí':'No'])));
+  csv('Silabo_'+(F.sort==='pct'?'ranking_':'')+EXNAME(PX),rows);
+}
+function exportSel(){
+  const rows=[['Código','Tipo','Nombre','Tema','Área','Especialidad',...TEMAHEAD,'Estudiado']];
+  [...SEL].sort(cmpCode).forEach(c=>{ const t=TEMA[c]||SUB[c].t, s=SUB[c];
+    rows.push([c,s?'Subtema':'Tema',s?s.n:t.n,t.n,t.area.n,t.esp.n,...temaCols(t),s?(DONE.has(c)?'Sí':'No'):`${tDone(t)}/${t.subs.length}`]); });
+  csv('Seleccion_silabo',rows);
 }
 function rankRows(list,k,start=0){
   const max=Math.max(0.0001,...list.map(t=>pctT(t,k)||0));
@@ -527,11 +747,16 @@ function rankRows(list,k,start=0){
 }
 document.addEventListener('change',e=>{
   if(e.target.dataset.sel){toggle(e.target.dataset.sel,e.target.checked);}
+  if(e.target.id==='avImp' && e.target.files[0]){ const fr=new FileReader(); fr.onload=()=>{ try{ const o=JSON.parse(fr.result); (o.done||[]).filter(c=>SUB[c]).forEach(c=>DONE.add(c)); saveDone(); renderPanel(); toast('Avance restaurado: '+DONE.size+' subtemas'); }catch(_){ toast('El archivo no es una copia válida'); } }; fr.readAsText(e.target.files[0]); }
 });
 document.addEventListener('click',e=>{
   const sb=e.target.closest('[data-seg] button');
   if(sb){ const id=sb.parentElement.dataset.seg, v=sb.dataset.v;
-    if(id==='gx'){PX=+v; store.set('px',PX); drawHX(); renderPanel();}
+    if(id==='gx'){PX=+v; store.set('px',PX); drawHX(); VIEW==='silabo'?drawList():renderPanel();}
+    if(id==='cm'){C.mode=v; CN=50; saveC(); sb.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===sb)); drawCmp();}
+    if(id==='clvl'){C.lvl=v; CN=50; saveC(); drawCmp();}
+    if(id==='cn'){C.nmin=+v; CN=50; saveC(); drawCmp();}
+    if(id==='cdir'){C.dir=v; CN=50; saveC(); drawCmp();}
     if(id==='sv'){F.sort=v; store.set('f',F); SN=60; setControls(); drawList();}
     if(id==='ex'){XE=v; store.set('xe',XE); renderExam();}
     if(id==='xv'){XV=v; store.set('xv',XV); renderExam();}
@@ -542,22 +767,33 @@ document.addEventListener('click',e=>{
   if(cb){ const t=TEMA[cb.dataset.copyblock]; copy(blockT(t),'Copiado el tema con sus '+t.subs.length+' subtemas'); return; }
   const sa=e.target.closest('[data-selall]');
   if(sa){ selTemaAll(TEMA[sa.dataset.selall]); return; }
+  const dn=e.target.closest('[data-done]'); if(dn){ toggleDoneSub(dn.dataset.done); return; }
+  const dt=e.target.closest('[data-donetema]'); if(dt){ toggleDoneTema(TEMA[dt.dataset.donetema]); return; }
+  const fx=e.target.closest('[data-ftexport]'); if(fx){ ftExport(fx.dataset.ftexport, fx.dataset.name); return; }
+  if(e.target.closest('#avExp')){ download('avance_silabo.json',JSON.stringify({version:1,fecha:new Date().toISOString(),done:[...DONE],sel:[...SEL]}),'application/json'); toast('Copia del avance descargada'); return; }
+  if(e.target.closest('#fsx')){ exportSilabo(); return; }
+  if(e.target.closest('#fonly')){ F.onlySel=false; drawList(); return; }
   const jp=e.target.closest('[data-jump]');
   if(jp){ jump(jp.dataset.jump); return; }
 });
 
 // =========================================================== SÍLABO
-const F = Object.assign({q:'',a:'',e:'',o:'',x:4,p:'',sort:'code',onlySel:false}, store.get('f',{}), {onlySel:false});
+const FBASE = ()=>({q:'',a:[],e:[],o:[],p:[],st:[],sort:'code',onlySel:false});
+const F = Object.assign(FBASE(), store.get('f',{}), {onlySel:false});
+['a','e','o','p','st'].forEach(k=>{ if(!Array.isArray(F[k])) F[k]=F[k]?[String(F[k])]:[]; });
+const tState = t=>{ const d=tDone(t); return d===0?'pend':d===t.subs.length?'done':'prog'; };
+let MOREF = store.get('moref',false);
 const OPEN = new Set();
 let SN = 60;
-function filtered(){
+function filtered(ex){
   const q=norm(F.q.trim()); const terms=q?q.split(/\s+/):[];
   const res=[];
   for(const t of D.temas){
-    if(F.a && t.area.c!==F.a) continue;
-    if(F.e && t.e!==F.e) continue;
-    if(F.o && t.o!==F.o) continue;
-    if(F.p && prioT(t,+F.x)!==F.p) continue;
+    if(ex!=='a' && F.a.length && !F.a.includes(t.area.c)) continue;
+    if(ex!=='e' && F.e.length && !F.e.includes(t.e)) continue;
+    if(ex!=='o' && F.o.length && !F.o.includes(t.o)) continue;
+    if(ex!=='p' && F.p.length && !F.p.includes(prioT(t,PX))) continue;
+    if(ex!=='st' && F.st.length && !F.st.includes(tState(t))) continue;
     let subHits=null;
     if(terms.length){
       const tm = terms.every(w=>t.q.includes(w)||norm(t.esp.n).includes(w));
@@ -568,7 +804,7 @@ function filtered(){
     if(F.onlySel && !SEL.has(t.c) && !t.subs.some(s=>SEL.has(s.c))) continue;
     res.push({t,subHits});
   }
-  if(F.sort==='pct'){ const k=+F.x; res.sort((a,b)=>(pctT(b.t,k)??-1)-(pctT(a.t,k)??-1)); }
+  if(F.sort==='pct'){ const k=PX; res.sort((a,b)=>(pctT(b.t,k)??-1)-(pctT(a.t,k)??-1)); }
   return res;
 }
 function renderSilabo(){
@@ -576,24 +812,23 @@ function renderSilabo(){
   if(!rendered.silabo){
     el.innerHTML=`<div class="stickbox mobnone"><div class="card filters"><div class="seg" data-seg="sv" id="fsv"><button data-v="code">Sílabo</button><button data-v="pct">Ranking</button></div>
       <input type="search" id="fq" placeholder="Buscar tema, subtema o código (ej. 2.1.3, preeclampsia)…" value="${esc(F.q)}">
-      <select id="fa"><option value="">Todas las áreas</option>${D.areas.map(a=>`<option value="${a.c}">${a.c}. ${esc(a.n)}</option>`).join('')}</select>
-      <select id="fe"></select>
-      <select id="fo"><option value="">Examen y complementarios</option><option value="E">Solo de examen</option><option value="C">Solo complementarios</option></select>
-      <select id="fx">${EXOPTS.map(([v,l])=>`<option value="${v}">Prioridad: ${l}</option>`).join('')}</select>
-      <select id="fp"><option value="">Alta, media y baja</option><option>Alta</option><option>Media</option><option>Baja</option></select>
-      <label class="btn sm" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="fsel"> Solo seleccionados</label>
-      <button class="btn sm" id="fexp">Expandir todo</button>
-      <button class="btn sm" id="fclr">Limpiar filtros</button>
+      ${msBtn('sil','a','Área','áreas')}${msBtn('sil','e','Especialidad','especialidades')}${msBtn('sil','p','Prioridad','prioridades')}
+      <button class="btn sm" id="fmore"></button>
+      <div class="fmore" id="fmorebox">
+        ${msBtn('sil','o','Origen','orígenes')}${msBtn('sil','st','Mi avance','estados')}
+        <button class="btn sm" id="fexp">Expandir todo</button>
+        <button class="btn sm" id="fclr">Limpiar filtros</button>
+        <button class="btn sm xl" id="fsx">${XLI} Exportar a Excel</button>
+      </div>
       <span class="count" id="fcount"></span>
     </div>
-    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px;align-items:center">${legT}<span class="hint" style="font-size:12px;color:var(--mute);font-weight:600">Clic en un nombre para copiar código + nombre · ☰ copia el tema con sus subtemas</span></div></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px;align-items:center">${legT}<span class="hint" style="font-size:12px;color:var(--mute);font-weight:600">Clic en un nombre para copiar · ☰ copia el tema con sus subtemas · ✓ marca como estudiado</span></div></div>
     <div class="card" id="slist"></div>`;
-    const sync=()=>{F.q=$('#fq').value;F.a=$('#fa').value;F.e=$('#fe').value;F.o=$('#fo').value;F.x=$('#fx').value;F.p=$('#fp').value;F.onlySel=$('#fsel').checked;store.set('f',F);SN=60;drawList();};
+    const sync=()=>{F.q=$('#fq').value;store.set('f',F);SN=60;drawList();};
     let deb; $('#fq').oninput=()=>{clearTimeout(deb);deb=setTimeout(sync,150)};
-    $('#fa').onchange=()=>{F.e='';fillEsp();sync();};
-    ['#fe','#fo','#fx','#fp','#fsel'].forEach(s=>$(s).onchange=sync);
+    $('#fmore').onclick=()=>{MOREF=!MOREF; store.set('moref',MOREF); setControls(); stickLayout();};
     $('#fexp').onclick=()=>{const list=filtered(); const allOpen=list.slice(0,SN).every(r=>OPEN.has(r.t.c)); list.forEach(r=>allOpen?OPEN.delete(r.t.c):OPEN.add(r.t.c)); drawList();};
-    $('#fclr').onclick=()=>{Object.assign(F,{q:'',a:'',e:'',o:'',x:4,p:'',sort:'code',onlySel:false}); setControls(); sync();};
+    $('#fclr').onclick=()=>{Object.assign(F,FBASE()); OPEN.clear(); MOREF=false; store.set('moref',false); setControls(); sync(); stickLayout(); window.scrollTo(0,0); toast('Sílabo restablecido');};
     $('#slist').addEventListener('click',e=>{
       const c=e.target.closest('[data-toggle]'); if(c){const k=c.dataset.toggle; OPEN.has(k)?OPEN.delete(k):OPEN.add(k); drawList(); return;}
       const m=e.target.closest('[data-more]'); if(m){SN+=100; drawList();}
@@ -602,10 +837,24 @@ function renderSilabo(){
   }
   setControls(); drawList();
 }
-function fillEsp(){ $('#fe').innerHTML=`<option value="">Todas las especialidades</option>`+D.esp.filter(e=>!F.a||e.a===F.a).map(e=>`<option value="${e.c}">${e.c} ${esc(e.n)}</option>`).join(''); $('#fe').value=F.e; }
-function setControls(){ $('#fq').value=F.q; $('#fa').value=F.a; fillEsp(); $('#fo').value=F.o; $('#fx').value=String(F.x); $('#fp').value=F.p; document.querySelectorAll('#fsv button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.sort)); $('#fx').title=F.sort==='pct'?'El ranking ordena por el % de este examen':''; $('#fsel').checked=F.onlySel; }
+const SILOPT = {
+  a:()=>D.areas.map(a=>({v:a.c,l:a.c+'. '+a.n})),
+  e:()=>D.esp.filter(e=>!F.a.length||F.a.includes(e.a)).map(e=>({v:e.c,l:e.c+' '+e.n})),
+  p:()=>PORDER.map(p=>({v:p,l:p})),
+  o:()=>[{v:'E',l:'De examen'},{v:'C',l:'Complementarios'}],
+  st:()=>[{v:'pend',l:'Pendientes'},{v:'prog',l:'En progreso'},{v:'done',l:'Estudiados'}],
+};
+const SILKEY = {a:t=>t.area.c,e:t=>t.e,p:t=>prioT(t,PX),o:t=>t.o,st:t=>tState(t)};
+MSG.sil = {
+  get:k=>F[k].length? new Set(F[k]) : null,
+  set:(k,s2)=>{ F[k]= s2? [...s2] : []; if(k==='a' && F.e.length && F.a.length) F.e=F.e.filter(c=>F.a.includes(ESP[c].a)); },
+  opts:k=>{ const cnt=new Map(); filtered(k).forEach(r=>{const v=SILKEY[k](r.t); cnt.set(v,(cnt.get(v)||0)+1);}); return SILOPT[k]().map(o=>({...o,n:cnt.get(o.v)||0})); },
+  apply:()=>{ store.set('f',F); SN=60; setControls(); drawList(); }
+};
+function setControls(){ $('#fq').value=F.q; document.querySelectorAll('#fsv button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.sort));
+  const nmore=[F.o.length,F.st.length].filter(Boolean).length; $('#fmorebox').classList.toggle('on',MOREF); $('#fmore').innerHTML=`Más filtros${nmore?` <span class="nbadge">${nmore}</span>`:''} <span class="cv">${MOREF?'▴':'▾'}</span>`; msPaint(); }
 function pgrid(t){
-  const cells=[0,1,2,3,4].map(k=>{const p=prioT(t,k); const v=pctT(t,k); return `<div><div class="h">${k===4?'Global':EX[k].n}</div><div class="pc p-${p}" title="${t.compl?'Complementario':fmt(v)}">${t.compl?'—':fmt(v,2).replace(' %','')}</div></div>`;}).join('');
+  const cells=[0,1,2,3,4].map(k=>{const p=prioT(t,k); const v=pctT(t,k); return `<div class="${k===PX?'on':'dim'}"><div class="h">${k===4?'Global':EX[k].n}</div><div class="pc p-${p}" title="${t.compl?'Complementario':fmt(v)}">${t.compl?'—':fmt(v,2).replace(' %','')}</div></div>`;}).join('');
   return `<div class="pgrid">${cells}</div>`;
 }
 function temaHTML(t,subHits,rk){
@@ -615,26 +864,28 @@ function temaHTML(t,subHits,rk){
     <span class="code">${t.c}</span>
     <div class="tbody">${rk?`<span class="rank ${rk.n<=3?'top':''}" style="margin-right:8px">${rk.n}</span>`:''}<span class="tname" data-copy="${t.c}" title="Copiar código + nombre">${esc(t.n)}</span>
       <div class="tmeta">${areaChip(t.area)}<span>${esc(t.esp.n)}</span>${t.compl?'<span class="compl">Complementario</span>':''}<span>· ${t.subs.length} subtemas</span>${rk?`<span class="cum">acumulado ${fmt(rk.cum,1)}</span>`:''}</div></div>
-    <div class="tright">${pgrid(t)}<button class="btn sm" data-copyblock="${t.c}" title="Copiar tema + subtemas">☰ Copiar</button><button class="btn sm" data-selall="${t.c}" title="Seleccionar tema y todos sus subtemas">+ Todo</button></div></div>`;
+    <div class="tright">${pgrid(t)}${donePill(t)}<button class="btn sm" data-copyblock="${t.c}" title="Copiar tema + subtemas">☰ Copiar</button><button class="btn sm" data-selall="${t.c}" title="Seleccionar tema y todos sus subtemas">+ Todo</button></div></div>`;
   if(open){
     h+=`<div class="subs">`+t.subs.map((s,i)=>{const hit=subHits&&subHits[i];
-      return `<div class="srow" style="--i:${i}${hit?';font-weight:700':''}"><input type="checkbox" data-sel="${s.c}"><span class="code">${s.c}</span><span class="sn" data-copy="${s.c}" title="Copiar">${esc(s.n)}</span><button class="btn sm" data-copy="${s.c}">Copiar</button></div>`;}).join('')+`</div>`;
+      const dn=DONE.has(s.c);
+      return `<div class="srow${dn?' isdone':''}" style="--i:${i}${hit?';font-weight:700':''}"><input type="checkbox" data-sel="${s.c}" title="Seleccionar"><button class="dn ${dn?'on':''}" data-done="${s.c}" title="Marcar como estudiado">✓</button><span class="code">${s.c}</span><span class="sn" data-copy="${s.c}" title="Copiar">${esc(s.n)}</span><button class="btn sm" data-copy="${s.c}">Copiar</button></div>`;}).join('')+`</div>`;
   }
   return h+`</div>`;
 }
 function drawList(){
   const list=filtered(); const nsub=list.reduce((n,r)=>n+(r.subHits?r.subHits.filter(Boolean).length:0),0);
-  const RK = F.sort==='pct'; const kx=+F.x; let cum=0, nr=0; const ranks=new Map();
+  const RK = F.sort==='pct'; const kx=PX; let cum=0, nr=0; const ranks=new Map();
   if(RK) list.forEach(r=>{ const v=pctT(r.t,kx); if(v>0){ nr++; cum+=v; ranks.set(r.t.c,{n:nr,cum}); } });
   const shown=Math.min(SN,list.length); const cumShown = RK ? list.slice(0,shown).reduce((s2,r)=>s2+(pctT(r.t,kx)||0),0) : 0;
-  $('#fcount').textContent = list.length+' temas'+(nsub?' · '+nsub+' subtemas coinciden':'')+(RK?` · los ${shown} mostrados suman ${fmt(cumShown,1)} (${EXNAME(kx)})`:'');
+  $('#fcount').innerHTML = (F.onlySel?`<button class="chip p-Media" id="fonly" title="Mostrar todos">Solo seleccionados ✕</button> `:'')+list.length+' temas'+(nsub?' · '+nsub+' subtemas coinciden':'')+(RK?` · los ${shown} mostrados suman ${fmt(cumShown,1)} (${EXNAME(kx)})`:'');
   let h='';
   if(!list.length) h=`<div class="empty">No hay temas con esos filtros.</div>`;
   else {
     let lastE=null;
     list.slice(0,SN).forEach(r=>{
-      if(F.sort==='code' && r.t.e!==lastE){ if(lastE) h+='</div>'; lastE=r.t.e; const e=r.t.esp;
-        h+=`<div class="egroup"><div class="ehead" style="--ac:${e.area.col}">${areaChip(e.area)}<b>${e.c} ${esc(e.n)}</b><span class="code">${fmt(e.g,1)} global</span>${pchip(pE(e.g),true)}</div>`; }
+      if(F.sort==='code' && r.t.e!==lastE){ if(lastE) h+='</div>'; lastE=r.t.e; const e=r.t.esp; const ev=PX===4?e.g:e.p[PX];
+        const ets=D.temas.filter(t=>t.esp===e), en=ets.reduce((s2,t)=>s2+t.subs.length,0), ed=ets.reduce((s2,t)=>s2+tDone(t),0);
+        h+=`<div class="egroup"><div class="ehead" style="--ac:${e.area.col}">${areaChip(e.area)}<b>${e.c} ${esc(e.n)}</b><span class="code">${fmt(ev,1)} ${EXNAME(PX)}</span>${pchip(pE(ev),true)}<span class="epw" data-ep="${e.c}">${epHTML(ed,en)}</span></div>`; }
       h+=temaHTML(r.t,r.subHits,RK?ranks.get(r.t.c):null);
     });
     if(lastE) h+='</div>';
@@ -644,40 +895,32 @@ function drawList(){
 }
 function jump(code){
   const t=TEMA[code]; if(!t) return;
-  Object.assign(F,{q:'',a:t.area.c,e:t.e,o:'',p:'',sort:'code',onlySel:false}); store.set('f',F);
+  Object.assign(F,FBASE(),{a:[t.area.c],e:[t.e]}); store.set('f',F);
   OPEN.add(code); go('silabo');
   requestAnimationFrame(()=>{const el=document.getElementById('t-'+code); if(el){el.scrollIntoView({block:'center'}); el.classList.add('flash');}});
 }
 
-// =========================================================== TABLAS CON FILTRO ESTILO EXCEL
-const TB = {};      // id -> {cols, rows, limit, after, rank}
-const FT = {};      // id -> {sort:{k,dir}, f:{k:{set,min,max,q}}}
-const FUNNEL = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>';
+// =========================================================== TABLAS + FILTROS MÚLTIPLES
+const TB = {};      // id -> {cols, rows, limit, after, pre, defSort}
+const FT = {};      // id -> {sort:{k,dir}, f:{k:{set,min}}}
 const CARET = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const numIn = s=>{ if(s===''||s==null) return null; const v=parseFloat(String(s).replace(',','.')); return isNaN(v)?null:v; };
 function ftState(id,def){ if(!FT[id]) FT[id]={sort:def||null,f:{}}; return FT[id]; }
-function colActive(f){ return f && (f.set || f.min!=null || f.max!=null || (f.q&&f.q.trim())); }
 function passCol(c,r,f){
-  if(!colActive(f)) return true;
-  const v=c.val(r);
-  if(f.set && !f.set.has(String(c.cat?c.cat(r):v))) return false;
+  if(!f) return true; const v=c.val(r);
+  if(f.set && !f.set.has(String(v))) return false;
   if(f.min!=null && !(v>=f.min)) return false;
-  if(f.max!=null && !(v<=f.max)) return false;
-  if(f.q && f.q.trim() && !norm(c.txt?c.txt(r):v).includes(norm(f.q.trim()))) return false;
   return true;
 }
 function ftRows(id, exceptK){
   const T=TB[id], S=FT[id];
   let rows=T.rows.filter(r=>T.cols.every(c=> c.k===exceptK || passCol(c,r,S.f[c.k])) && (!T.pre || T.pre(r)));
-  if(S.sort){ const c=T.cols.find(x=>x.k===S.sort.k); if(c){ const sv=c.sort||c.val; const d=S.sort.dir;
-    rows=rows.slice().sort((a,b)=>{const x=sv(a),y=sv(b); return (typeof x==='number'&&typeof y==='number')? d*(x-y) : d*String(x).localeCompare(String(y),'es',{numeric:true});}); } }
+  if(S.sort){ const c=T.cols.find(x=>x.k===S.sort.k); if(c){ const d=S.sort.dir; rows=rows.slice().sort((a,b)=>d*(c.val(a)-c.val(b))); } }
   return rows;
 }
 function ftHTML(id){
-  const T=TB[id], S=FT[id]; const rows=ftRows(id); const lim=T.limit||1e9;
-  let h=`<table class="t ${T.cls||''}"><thead><tr>${T.cols.map(c=>{
-    const act=colActive(S.f[c.k]), so=S.sort&&S.sort.k===c.k;
-    return `<th class="${c.th||''}"><button class="thb ${act?'act':''} ${so?'so':''}" data-ft="${id}" data-k="${c.k}" title="Filtrar y ordenar">${c.l}<span class="ti">${act?FUNNEL:''}${so?(S.sort.dir>0?'↑':'↓'):''}${!act&&!so?CARET:''}</span></button></th>`;}).join('')}</tr></thead><tbody>`;
+  const T=TB[id]; const rows=ftRows(id); const lim=T.limit||1e9;
+  let h=`<table class="t ${T.cls||''}"><thead><tr>${T.cols.map(c=>`<th class="${c.th||''}">${c.l}</th>`).join('')}</tr></thead><tbody>`;
   if(!rows.length) h+=`<tr><td colspan="${T.cols.length}" class="empty">Ningún resultado con estos filtros.</td></tr>`;
   rows.slice(0,lim).forEach((r,i)=>{ h+=`<tr>${T.cols.map(c=>`<td class="${c.td||''}">${c.cell(r,i)}</td>`).join('')}</tr>`; });
   h+=`</tbody></table>`;
@@ -685,65 +928,68 @@ function ftHTML(id){
   return {h,n:rows.length};
 }
 function ftable(id,cfg){
-  TB[id]=cfg; ftState(id,cfg.defSort);
+  TB[id]=cfg; ftState(id,cfg.defSort); msTable(id);
   const {h,n}=ftHTML(id); cfg.n=n;
   return `<div class="card scroll ${cfg.wrapCls||''}" id="ft-${id}">${h}</div>`;
 }
 function ftRefresh(id){
   const box=document.getElementById('ft-'+id); if(!box) return;
-  const {h,n}=ftHTML(id); box.innerHTML=h; TB[id].n=n; if(TB[id].after) TB[id].after(n); syncChecks();
+  const {h,n}=ftHTML(id); box.innerHTML=h; TB[id].n=n; if(TB[id].after) TB[id].after(n); syncChecks(); msPaint();
 }
-function ftSetCat(id,k,v){ const S=FT[id]; S.f[k]=S.f[k]||{}; S.f[k].set = (v===''||v==null)? null : new Set([String(v)]); }
-function ftOne(id,k){ const f=FT[id]&&FT[id].f[k]; return f&&f.set&&f.set.size===1 ? [...f.set][0] : (f&&f.set? '__varios' : ''); }
-function ftClear(id){ FT[id].f={}; FT[id].sort=TB[id].defSort||null; }
-// ---- popover
+function ftClear(id){ FT[id].f={}; FT[id].sort=TB[id].defSort||null; if(TB[id].limit) TB[id].limit=120; }
+// ---- grupos de filtros múltiples
+function msTable(id){
+  MSG[id]={
+    get:k=>(FT[id].f[k]&&FT[id].f[k].set)||null,
+    set:(k,s)=>{ FT[id].f[k]=Object.assign(FT[id].f[k]||{},{set:s});
+      const fe=FT[id].f.e; const ce=TB[id].cols.find(c=>c.k==='e'), ca=TB[id].cols.find(c=>c.k==='a');
+      if(k==='a' && s && fe && fe.set && ce && ca){ const ok=new Set(TB[id].rows.filter(r=>s.has(String(ca.val(r)))).map(r=>String(ce.val(r)))); const keep=[...fe.set].filter(v=>ok.has(v)); fe.set=keep.length?new Set(keep):null; } },
+    opts:k=>{ const T=TB[id], c=T.cols.find(x=>x.k===k); const cnt=new Map();
+      ftRows(id,k).forEach(r=>{const v=String(c.val(r)); cnt.set(v,(cnt.get(v)||0)+1);});
+      T.rows.forEach(r=>{const v=String(c.val(r)); if(!cnt.has(v)) cnt.set(v,0);});
+      let vals=[...cnt.keys()]; if(c.order) vals.sort((a,b)=>c.order.indexOf(a)-c.order.indexOf(b)); else vals.sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
+      return vals.map(v=>({v,l:v,n:cnt.get(v)})); },
+    apply:()=>{ if(TB[id].limit) TB[id].limit=120; ftRefresh(id); }
+  };
+}
+const msBtn=(gid,k,label,plural)=>`<button class="msb" data-ms="${gid}" data-k="${k}" data-l="${label}" data-pl="${plural}"></button>`;
+function msPaint(){
+  document.querySelectorAll('.msb').forEach(b=>{ const g=MSG[b.dataset.ms]; if(!g) return; const s=g.get(b.dataset.k);
+    let v='Todas';
+    if(s){ const labs=g.opts(b.dataset.k).filter(o=>s.has(o.v)).map(o=>o.l);
+      v = !labs.length ? 'Ninguna' : labs.length===1 ? labs[0] : (labs.length<=3 && labs.join(' + ').length<=24) ? labs.join(' + ') : labs.length+' '+b.dataset.pl; }
+    b.classList.toggle('act',!!s); b.title=b.dataset.l+': '+v;
+    b.innerHTML=`<span>${b.dataset.l}:</span> <b>${esc(v)}</b>${CARET}`; });
+}
 const POP=document.createElement('div'); POP.className='fpop'; document.body.appendChild(POP);
 let POPK=null;
-function closePop(){ POP.classList.remove('on'); POPK=null; }
-function openPop(btn){
-  const id=btn.dataset.ft, k=btn.dataset.k, T=TB[id], S=FT[id], c=T.cols.find(x=>x.k===k);
-  if(POPK===id+'|'+k){ closePop(); return; }
-  POPK=id+'|'+k; POP._y=scrollY; const f=S.f[k]||{};
-  const isNum=c.type==='num', isCat=c.type==='cat';
-  let h=`<div class="fp-h">${c.l.replace(/<br>/g,' ')}</div>
-   <div class="fp-sort"><button class="btn sm" data-sort="1">${isNum?'Menor → mayor':'A → Z'}</button><button class="btn sm" data-sort="-1">${isNum?'Mayor → menor':'Z → A'}</button></div>`;
-  if(isCat){
-    const base=ftRows(id,k); const cnt=new Map();
-    base.forEach(r=>{const v=String(c.cat?c.cat(r):c.val(r)); cnt.set(v,(cnt.get(v)||0)+1);});
-    T.rows.forEach(r=>{const v=String(c.cat?c.cat(r):c.val(r)); if(!cnt.has(v)) cnt.set(v,0);});
-    let vals=[...cnt.keys()]; if(c.order) vals.sort((a,b)=>c.order.indexOf(a)-c.order.indexOf(b)); else vals.sort((a,b)=>a.localeCompare(b,'es',{numeric:true}));
-    const all=!f.set;
-    h+=`${vals.length>8?'<input type="search" class="fp-q" placeholder="Buscar valor…">':''}
-      <label class="fp-it fp-all"><input type="checkbox" data-all ${all?'checked':''}> <span>(Seleccionar todo)</span></label>
-      <div class="fp-list">${vals.map(v=>`<label class="fp-it" data-v="${esc(norm(v))}"><input type="checkbox" data-val="${esc(v)}" ${all||f.set.has(v)?'checked':''}> <span>${esc(v)}</span><em>${cnt.get(v)}</em></label>`).join('')}</div>`;
-  } else if(isNum){
-    h+=`<div class="fp-num"><label>Mínimo<input type="text" inputmode="decimal" data-min value="${f.min??''}" placeholder="—"></label><label>Máximo<input type="text" inputmode="decimal" data-max value="${f.max??''}" placeholder="—"></label></div>${c.unit?`<div class="fp-note">${c.unit}</div>`:''}`;
-  } else {
-    h+=`<input type="search" class="fp-txt" data-q value="${esc(f.q||'')}" placeholder="Contiene…">`;
-  }
-  h+=`<div class="fp-f"><button class="btn sm" data-clear>Limpiar filtro</button><button class="btn sm pri" data-close>Listo</button></div>`;
-  POP.innerHTML=h; POP.dataset.id=id; POP.dataset.k=k; POP.classList.add('on');
-  const r=btn.getBoundingClientRect(); const w=Math.min(290,innerWidth-24);
+function closePop(){ POP.classList.remove('on'); POPK=null; document.querySelectorAll('.msb.open').forEach(b=>b.classList.remove('open')); }
+function openMs(btn){
+  const gid=btn.dataset.ms, k=btn.dataset.k, g=MSG[gid];
+  if(POPK===gid+'|'+k){ closePop(); return; }
+  closePop(); POPK=gid+'|'+k; POP._y=scrollY; btn.classList.add('open');
+  const s=g.get(k); const opts=g.opts(k).filter(o=>o.n==null||o.n>0||(s&&s.has(o.v)));
+  POP.innerHTML=`<div class="fp-h">${btn.dataset.l}</div>${opts.length>8?'<input type="search" class="fp-q" placeholder="Buscar…">':''}
+    <label class="fp-it fp-all"><input type="checkbox" data-all ${!s?'checked':''}> <span>(Todas)</span></label>
+    <div class="fp-list">${opts.map(o=>`<label class="fp-it" data-v="${esc(norm(o.l))}"><input type="checkbox" data-val="${esc(o.v)}" ${!s||s.has(o.v)?'checked':''}> <span>${esc(o.l)}</span>${o.n!=null?`<em>${o.n}</em>`:''}</label>`).join('')}</div>
+    <div class="fp-f"><button class="btn sm" data-clear>Limpiar</button><button class="btn sm pri" data-close>Listo</button></div>`;
+  POP.dataset.g=gid; POP.dataset.k=k; POP.classList.add('on');
+  const r=btn.getBoundingClientRect(); const w=Math.min(300,innerWidth-24);
   POP.style.width=w+'px'; POP.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px'; POP.style.top=(r.bottom+6)+'px';
-  POP.style.maxHeight=(innerHeight-r.bottom-20)+'px';
-  const q=POP.querySelector('.fp-q,.fp-txt,[data-min]'); if(q && matchMedia('(hover:hover)').matches) q.focus();
+  POP.style.maxHeight=Math.max(220,innerHeight-r.bottom-20)+'px';
+  const q=POP.querySelector('.fp-q'); if(q && matchMedia('(hover:hover)').matches) q.focus();
 }
-function popApply(){
-  const id=POP.dataset.id,k=POP.dataset.k,S=FT[id]; S.f[k]=S.f[k]||{}; const f=S.f[k];
-  const boxes=[...POP.querySelectorAll('[data-val]')];
-  if(boxes.length){ const on=boxes.filter(b=>b.checked).map(b=>b.dataset.val); f.set = on.length===boxes.length? null : new Set(on); POP.querySelector('[data-all]').checked=!f.set; }
-  const mn=POP.querySelector('[data-min]'); if(mn){ f.min=numIn(mn.value); f.max=numIn(POP.querySelector('[data-max]').value); }
-  const q=POP.querySelector('[data-q]'); if(q) f.q=q.value;
-  ftRefresh(id); markBtn(id,k);
+function msApply(){
+  const g=MSG[POP.dataset.g], k=POP.dataset.k; const boxes=[...POP.querySelectorAll('[data-val]')];
+  const on=boxes.filter(b=>b.checked).map(b=>b.dataset.val);
+  g.set(k, on.length===boxes.length? null : new Set(on)); POP.querySelector('[data-all]').checked = on.length===boxes.length;
+  g.apply(); msPaint();
 }
-function markBtn(id,k){ /* el botón se re-renderiza con la tabla */ }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('.thb'); if(b){ e.stopPropagation(); openPop(b); return; }
+  const b=e.target.closest('.msb'); if(b){ e.stopPropagation(); openMs(b); return; }
   const more=e.target.closest('[data-ftmore]'); if(more){ const id=more.dataset.ftmore; TB[id].limit+=150; ftRefresh(id); return; }
   if(POP.contains(e.target)){
-    const id=POP.dataset.id,k=POP.dataset.k;
-    const s=e.target.closest('[data-sort]'); if(s){ FT[id].sort={k,dir:+s.dataset.sort}; ftRefresh(id); closePop(); return; }
-    if(e.target.closest('[data-clear]')){ delete FT[id].f[k]; ftRefresh(id); closePop(); return; }
+    if(e.target.closest('[data-clear]')){ const g=MSG[POP.dataset.g]; g.set(POP.dataset.k,null); g.apply(); msPaint(); closePop(); return; }
     if(e.target.closest('[data-close]')){ closePop(); return; }
     return;
   }
@@ -751,11 +997,10 @@ document.addEventListener('click',e=>{
 },true);
 POP.addEventListener('change',e=>{
   if(e.target.matches('[data-all]')){ POP.querySelectorAll('.fp-list .fp-it:not(.hide) [data-val]').forEach(b=>b.checked=e.target.checked); }
-  popApply();
+  msApply();
 });
 POP.addEventListener('input',e=>{
-  if(e.target.matches('.fp-q')){ const q=norm(e.target.value); POP.querySelectorAll('.fp-list .fp-it').forEach(l=>l.classList.toggle('hide',!!q&&!l.dataset.v.includes(q))); return; }
-  if(e.target.matches('[data-min],[data-max],[data-q]')){ clearTimeout(POP._t); POP._t=setTimeout(popApply,250); }
+  if(e.target.matches('.fp-q')){ const q=norm(e.target.value); POP.querySelectorAll('.fp-list .fp-it').forEach(l=>l.classList.toggle('hide',!!q&&!l.dataset.v.includes(q))); }
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePop(); });
 addEventListener('scroll',()=>{ if(POP.classList.contains('on') && !POP.matches(':hover') && !POP.contains(document.activeElement) && Math.abs(scrollY-(POP._y||0))>60) closePop(); },{passive:true});
@@ -763,74 +1008,188 @@ addEventListener('resize',closePop);
 // =========================================================== EXÁMENES
 let XE=store.get('xe','ESS'), XV=store.get('xv','temas');
 const AREAN = D.areas.reduce((m,a)=>(m[a.n]=a,m),{});
-const EQ = r=> r.m.length>1 ? 'Repartido entre varios temas' : 'Un solo tema del sílabo';
-function examRows(){
-  const rows=D.src.filter(r=>r.x===XE).slice().sort((a,b)=>b.p-a.p);
-  rows.forEach((r,i)=>r.rank=i+1);
-  return rows;
-}
+function examRows(){ const rows=D.src.filter(r=>r.x===XE).slice().sort((a,b)=>b.p-a.p); rows.forEach((r,i)=>r.rank=i+1); return rows; }
 function examEsp(){
   const esps={}; D.src.filter(r=>r.x===XE).forEach(r=>{const key=r.a+'|'+r.e; (esps[key]=esps[key]||{a:r.a,e:r.e,p:0,n:0,na:0}); esps[key].p+=r.p; esps[key].n++; if(pT(r.p)==='Alta') esps[key].na++;});
   const list=Object.values(esps).sort((a,b)=>b.p-a.p); list.forEach((e,i)=>e.rank=i+1); return list;
 }
 const rankCell = r=>`<span class="rank ${r.rank<=3?'top':''}">${r.rank}</span>`;
 const PORDER=['Alta','Media','Baja'];
+const AORDER=D.areas.map(a=>a.n);
+const XQ={};
 function renderExam(){
   const el=$('#v-examenes'); const k=EXI[XE];
   let h=`<div class="stickbox mobnone"><h2 class="sec" style="margin-top:4px">Análisis por examen ${seg('ex',EX.map(x=>[x.id,x.n]),XE)} ${seg('xv',[['temas','Temas'],['esp','Especialidades']],XV)}</h2>`;
   if(XV==='esp'){
     const id='xe-'+XE; const list=examEsp(); const max=list[0].p;
     const cfg={rows:list,defSort:{k:'p',dir:-1},cols:[
-      {k:'rank',l:'#',type:'num',th:'n',td:'n',val:r=>r.rank,cell:rankCell},
-      {k:'a',l:'Área',type:'cat',val:r=>r.a,cell:r=>areaChip(AREAN[r.a])},
-      {k:'e',l:'Especialidad (análisis original)',type:'text',val:r=>r.e,cell:r=>`<b>${esc(r.e)}</b>`},
-      {k:'p',l:'% del examen',type:'num',unit:'En % del examen (ej. 3,5)',val:r=>r.p,cell:(r,i)=>`<div style="min-width:140px">${bar(r.p,max,AREAN[r.a].col,fmt(r.p,1),Math.min(i,25))}</div>`},
-      {k:'n',l:'Temas',type:'num',th:'n',td:'n',val:r=>r.n,cell:r=>r.n},
-      {k:'na',l:'Temas<br>prioridad alta',type:'num',th:'n hm',td:'n hm',val:r=>r.na,cell:r=>r.na?`<b style="color:var(--alta)">${r.na}</b>`:'<span style="color:var(--faint)">0</span>'},
-      {k:'pr',l:'Prioridad',type:'cat',th:'n',td:'n',order:PORDER,val:r=>pE(r.p),cell:r=>pchip(pE(r.p),true)},
-    ],after:n=>{const c=$('#xcount'); if(c) c.textContent=n+' especialidades'; syncTop();}};
-    h+=`<div class="card filters">${topSel(id,'a','Todas las áreas',D.areas.map(a=>a.n))}${topSel(id,'pr','Todas las prioridades',PORDER)}
-       <button class="btn sm" id="xclr">Limpiar filtros</button><span class="count" id="xcount"></span></div>
+      {k:'rank',l:'#',th:'n',td:'n',val:r=>r.rank,cell:rankCell},
+      {k:'a',l:'Área',order:AORDER,val:r=>r.a,cell:r=>areaChip(AREAN[r.a])},
+      {k:'e',l:'Especialidad (análisis original)',val:r=>r.e,cell:r=>`<b>${esc(r.e)}</b>`},
+      {k:'p',l:'% del examen',val:r=>r.p,cell:(r,i)=>`<div style="min-width:140px">${bar(r.p,max,AREAN[r.a].col,fmt(r.p,1),Math.min(i,25))}</div>`},
+      {k:'n',l:'Temas',th:'n',td:'n',val:r=>r.n,cell:r=>r.n},
+      {k:'na',l:'Temas<br>prioridad alta',th:'n hm',td:'n hm',val:r=>r.na,cell:r=>r.na?`<b style="color:var(--alta)">${r.na}</b>`:'<span style="color:var(--faint)">0</span>'},
+      {k:'pr',l:'Prioridad',th:'n',td:'n',order:PORDER,val:r=>pE(r.p),cell:r=>pchip(pE(r.p),true)},
+    ],after:n=>{const c=$('#xcount'); if(c) c.textContent=n+' de '+list.length+' especialidades';}};
+    h+=`<div class="card filters">${msBtn(id,'a','Área','áreas')}${msBtn(id,'e','Especialidad','especialidades')}${msBtn(id,'pr','Prioridad','prioridades')}
+       <button class="btn sm" id="xclr">Limpiar filtros</button><button class="btn sm xl" data-ftexport="${id}" data-name="${EX[k].n}_especialidades">${XLI} Exportar a Excel</button><span class="count" id="xcount"></span></div>
        <div style="margin:0 2px 8px">${legE}</div></div>${ftable(id,cfg)}`;
-    el.innerHTML=h; cfg.after(cfg.n); bindTop(id); stickLayout(); return;
+    el.innerHTML=h; cfg.after(cfg.n); msPaint();
+    $('#xclr').onclick=()=>{ ftClear(id); ftRefresh(id); toast('Filtros restablecidos'); };
+    stickLayout(); return;
   }
   const id='xt-'+XE; const rows=examRows(); const max=rows[0].p;
   const cfg={rows,limit:120,cls:'wide',defSort:{k:'p',dir:-1},cols:[
-    {k:'rank',l:'#',type:'num',th:'n',td:'n',val:r=>r.rank,cell:rankCell},
-    {k:'a',l:'Área',type:'cat',val:r=>r.a,cell:r=>areaChip(AREAN[r.a])},
-    {k:'e',l:'Especialidad',type:'cat',th:'hm',td:'hm',val:r=>r.e,cell:r=>esc(r.e)},
-    {k:'t',l:'Tema (nombre original)',type:'text',val:r=>r.t,cell:r=>`<b>${esc(r.t)}</b>`},
-    {k:'p',l:'% del examen',type:'num',unit:'En % del examen (ej. 0,5)',val:r=>r.p,cell:(r,i)=>`<div style="min-width:120px">${bar(r.p,max,AREAN[r.a].col,fmt(r.p),Math.min(i,25))}</div>`},
-    {k:'pr',l:'Prioridad',type:'cat',th:'n',td:'n',order:PORDER,val:r=>pT(r.p),cell:r=>pchip(pT(r.p))},
-    {k:'m',l:'En el sílabo',type:'cat',cat:EQ,val:r=>r.m.map(([c])=>c+' '+TEMA[c].n).join(' '),sort:r=>r.m[0][0].split('.').map(x=>x.padStart(3,'0')).join('.'),
+    {k:'rank',l:'#',th:'n',td:'n',val:r=>r.rank,cell:rankCell},
+    {k:'a',l:'Área',order:AORDER,val:r=>r.a,cell:r=>areaChip(AREAN[r.a])},
+    {k:'e',l:'Especialidad',th:'hm',td:'hm',val:r=>r.e,cell:r=>esc(r.e)},
+    {k:'t',l:'Tema (nombre original)',val:r=>r.t,cell:r=>`<b>${esc(r.t)}</b>`},
+    {k:'p',l:'% del examen',val:r=>r.p,cell:(r,i)=>`<div style="min-width:120px">${bar(r.p,max,AREAN[r.a].col,fmt(r.p),Math.min(i,25))}</div>`},
+    {k:'pr',l:'Prioridad',th:'n',td:'n',order:PORDER,val:r=>pT(r.p),cell:r=>pchip(pT(r.p))},
+    {k:'m',l:'En el sílabo',exp:r=>r.m.map(([c,f])=>c+' '+TEMA[c].n+(f<1?' ('+Math.round(f*100)+' %)':'')).join(' | '),val:r=>r.m.map(([c])=>c+' '+TEMA[c].n).join(' '),
       cell:r=>`<div style="font-size:12.5px">${r.m.map(([c,f])=>`<div class="map"><a data-copy="${c}" title="Copiar">${c}</a> ${esc(TEMA[c].n)}${f<1?` <span class="fr">(${Math.round(f*100)} %)</span>`:''} <a data-jump="${c}" title="Ir al tema">→</a></div>`).join('')}</div>`},
-  ],after:n=>{const c=$('#xcount'); if(c) c.textContent=n+' de '+rows.length+' temas'; syncTop();}};
+  ],after:n=>{const c=$('#xcount'); if(c) c.textContent=n+' de '+rows.length+' temas';}};
   cfg.pre = r=>{ const q=norm((XQ[XE]||'').trim()); return !q || norm(r.t+' '+r.e+' '+r.m.map(([c])=>c+' '+TEMA[c].n).join(' ')).includes(q); };
-  const espVals=[...new Set(rows.map(r=>r.e))].sort((a,b)=>a.localeCompare(b,'es'));
+  const pmin=FT[id]&&FT[id].f.p&&FT[id].f.p.min!=null?String(FT[id].f.p.min).replace('.',','):'';
   h+=`<div class="card filters"><input type="search" id="xq" placeholder="Buscar tema del ${EX[k].n}, especialidad o código del sílabo…" value="${esc(XQ[XE]||'')}">
-     ${topSel(id,'a','Todas las áreas',D.areas.map(a=>a.n))}${topSel(id,'e','Todas las especialidades',espVals)}${topSel(id,'pr','Todas las prioridades',PORDER)}
-     ${topSel(id,'m','Toda equivalencia',['Un solo tema del sílabo','Repartido entre varios temas'])}
-     <label class="minp">% mínimo <input type="text" inputmode="decimal" id="xmin" placeholder="0,00" value="${FT[id]&&FT[id].f.p&&FT[id].f.p.min!=null?String(FT[id].f.p.min).replace('.',','):''}"></label>
-     <button class="btn sm" id="xclr">Limpiar filtros</button><span class="count" id="xcount"></span></div>
-     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px">${legT}<span style="font-size:12px;color:var(--mute);font-weight:600">▾ en cada columna para filtrar u ordenar · clic en el código para copiarlo · → para ir al tema</span></div></div>
+     ${msBtn(id,'a','Área','áreas')}${msBtn(id,'e','Especialidad','especialidades')}${msBtn(id,'pr','Prioridad','prioridades')}
+     <button class="btn sm" id="xclr">Limpiar filtros</button><button class="btn sm xl" data-ftexport="${id}" data-name="${EX[k].n}_temas">${XLI} Exportar a Excel</button><span class="count" id="xcount"></span></div>
+     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 8px">${legT}<span style="font-size:12px;color:var(--mute);font-weight:600">Clic en el código para copiarlo · → para ir al tema en el sílabo</span></div></div>
      ${ftable(id,cfg)}`;
-  el.innerHTML=h; cfg.after(cfg.n); bindTop(id); stickLayout();
+  el.innerHTML=h; cfg.after(cfg.n); msPaint(); stickLayout();
   let deb; $('#xq').oninput=e=>{clearTimeout(deb); const v=e.target.value; deb=setTimeout(()=>{XQ[XE]=v; TB[id].limit=120; ftRefresh(id);},180);};
-  $('#xmin').oninput=e=>{clearTimeout(deb); deb=setTimeout(()=>{const S=FT[id]; S.f.p=S.f.p||{}; S.f.p.min=numIn(e.target.value); ftRefresh(id);},250);};
+  $('#xclr').onclick=()=>{ ftClear(id); XQ[XE]=''; $('#xq').value=''; ftRefresh(id); toast('Filtros restablecidos'); };
 }
-const XQ={};
-function topSel(id,k,all,vals){ return `<select data-top="${k}" data-id="${id}"><option value="">${all}</option><option value="__varios" hidden>Varios valores</option>${vals.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`; }
-function syncTop(){ document.querySelectorAll('select[data-top]').forEach(s=>{ s.value=ftOne(s.dataset.id,s.dataset.top); });
-  const mi=$('#xmin'); if(mi && document.activeElement!==mi){ const id=mi.closest('section').querySelector('select[data-top]').dataset.id; const f=FT[id]&&FT[id].f.p; mi.value=f&&f.min!=null?String(f.min).replace('.',','):''; } }
-function bindTop(id){
-  document.querySelectorAll(`select[data-top][data-id="${id}"]`).forEach(s=>s.onchange=()=>{ ftSetCat(id,s.dataset.top,s.value); if(TB[id].limit) TB[id].limit=120; ftRefresh(id); });
-  const c=$('#xclr'); if(c) c.onclick=()=>{ ftClear(id); XQ[XE]=''; const q=$('#xq'); if(q) q.value=''; ftRefresh(id); };
-  syncTop();
+
+// =========================================================== COMPARAR
+const C = Object.assign({mode:'coin',ex:['0','1','2','3'],lvl:'Alta',nmin:4,a:[],e:[],q:'',A:'0',B:'3',dir:'all',min:0}, store.get('cmpst',{}));
+['a','e','ex'].forEach(k=>{ if(!Array.isArray(C[k])) C[k]=[]; }); if(!C.ex.length) C.ex=['0','1','2','3'];
+let CN=50;
+const CBASE=()=>({mode:'coin',ex:['0','1','2','3'],lvl:'Alta',nmin:4,a:[],e:[],q:'',A:'0',B:'3',dir:'all',min:0});
+const exIdx=()=>C.ex.map(Number).sort();
+const LVL={Alta:['Alta'],MediaAlta:['Alta','Media']};
+function cmpBase(skip){
+  const ex=exIdx(), q=norm(C.q.trim());
+  return D.temas.filter(t=>!t.compl
+    && (skip==='a'||!C.a.length||C.a.includes(t.area.c))
+    && (skip==='e'||!C.e.length||C.e.includes(t.e))
+    && (!q||t.q.includes(q)||norm(t.esp.n).includes(q)));
 }
+function cmpMetric(t){
+  const ex=exIdx();
+  if(C.mode==='coin'){ const n=ex.filter(i=>LVL[C.lvl].includes(prioT(t,i))).length; const m=ex.reduce((s,i)=>s+t.p[i],0)/ex.length; return {ok:n>=Math.min(C.nmin,ex.length), v:m, n}; }
+  if(C.mode==='dif'){ const ps=ex.map(i=>prioT(t,i)); const vs=ex.map(i=>t.p[i]); const sp=Math.max(...vs)-Math.min(...vs); return {ok:ps.includes('Alta')&&ps.includes('Baja')&&sp>=C.min, v:sp}; }
+  const A=+C.A,B=+C.B, d=t.p[A]-t.p[B];
+  return {ok:(t.p[A]>0||t.p[B]>0)&&Math.abs(d)>=C.min&&(C.dir==='all'||(C.dir==='A'?d>0:d<0)), v:d};
+}
+function cmpRows(skip){ return cmpBase(skip).map(t=>({t,m:cmpMetric(t)})).filter(r=>r.m.ok).sort((a,b)=>C.mode==='par'?Math.abs(b.m.v)-Math.abs(a.m.v):b.m.v-a.m.v); }
+MSG.cmp = {
+  get:k=>C[k].length?new Set(C[k]):null,
+  set:(k,s2)=>{ C[k]=s2?[...s2]:[]; if(k==='a'&&C.e.length&&C.a.length) C.e=C.e.filter(c=>C.a.includes(ESP[c].a)); },
+  opts:k=>{ const cnt=new Map(); cmpRows(k).forEach(r=>{const v=k==='a'?r.t.area.c:r.t.e; cnt.set(v,(cnt.get(v)||0)+1);});
+    const list = k==='a' ? D.areas.map(a=>({v:a.c,l:a.c+'. '+a.n})) : D.esp.filter(e=>!C.a.length||C.a.includes(e.a)).map(e=>({v:e.c,l:e.c+' '+e.n}));
+    return list.map(o=>({...o,n:cnt.get(o.v)||0})); },
+  apply:()=>{ CN=50; saveC(); drawCmp(); }
+};
+const saveC=()=>store.set('cmpst',C);
+// correlación entre exámenes
+function corr(i,j){ const T=D.temas.filter(t=>!t.compl); const x=T.map(t=>t.p[i]), y=T.map(t=>t.p[j]);
+  const mx=x.reduce((a,b)=>a+b,0)/x.length, my=y.reduce((a,b)=>a+b,0)/y.length; let sxy=0,sx=0,sy=0;
+  x.forEach((v,k)=>{sxy+=(v-mx)*(y[k]-my); sx+=(v-mx)**2; sy+=(y[k]-my)**2;}); return sxy/Math.sqrt(sx*sy); }
+function sharedAlta(i,j){ return D.temas.filter(t=>!t.compl&&prioT(t,i)==='Alta'&&prioT(t,j)==='Alta').length; }
+function matrixHTML(){
+  let h=`<table class="mtx"><thead><tr><th></th>${EX.map(x=>`<th>${x.n}</th>`).join('')}</tr></thead><tbody>`;
+  EX.forEach(a=>{ h+=`<tr><th>${a.n}</th>`+EX.map(b=>{ if(a.k===b.k){ const n=D.temas.filter(t=>!t.compl&&prioT(t,a.k)==='Alta').length; return `<td class="dg" title="Temas de prioridad alta en ${a.n}"><b>${n}</b><span>alta</span></td>`; }
+      const r=corr(a.k,b.k), s=sharedAlta(a.k,b.k); return `<td style="--r:${Math.max(0,r)*100}%" title="Correlación de los % por tema: ${r.toFixed(2)} · Temas alta en ambos: ${s}"><b>${r.toFixed(2).replace('.',',')}</b><span>${s} alta en ambos</span></td>`; }).join('')+`</tr>`; });
+  return h+`</tbody></table>`;
+}
+function scatterHTML(rows){
+  const A=+C.A,B=+C.B, T=D.temas.filter(t=>!t.compl&&(t.p[A]>0||t.p[B]>0));
+  const mx=Math.max(...T.map(t=>Math.max(t.p[A],t.p[B])))*1.05, W=640,H=330,L=40,R=12,Tp=12,Bt=34;
+  const X=v=>L+(W-L-R)*v/mx, Y=v=>Tp+(H-Tp-Bt)*(1-v/mx); const on=new Set(rows.map(r=>r.t.c));
+  let g=`<svg viewBox="0 0 ${W} ${H}" class="scat" role="img" aria-label="Dispersión ${EX[A].n} vs ${EX[B].n}">`;
+  [0,.25,.5,.75,1].forEach(f=>{const v=mx*f; g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${L-5}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text><text class="ax" x="${X(v)}" y="${H-18}" text-anchor="middle">${v.toFixed(1)}</text>`;});
+  g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(mx)}" y2="${Y(mx)}" class="diag"/>`;
+  T.forEach((t,i)=>{ const o=on.has(t.c); g+=`<circle cx="${X(t.p[A]).toFixed(1)}" cy="${Y(t.p[B]).toFixed(1)}" r="${o?4.2:2.6}" fill="${t.area.col}" class="dot ${o?'on':''}" style="--i:${i%40}" data-jump="${t.c}"><title>${t.c} ${esc(t.n)} — ${EX[A].n}: ${fmt(t.p[A])} · ${EX[B].n}: ${fmt(t.p[B])}</title></circle>`; });
+  g+=`<text class="axl" x="${(L+W-R)/2}" y="${H-2}" text-anchor="middle">% en ${EX[A].n} →</text><text class="axl" x="12" y="${(Tp+H-Bt)/2}" text-anchor="middle" transform="rotate(-90 12 ${(Tp+H-Bt)/2})">% en ${EX[B].n} →</text></svg>`;
+  return `<div class="hs">Cada punto es un tema; arriba de la diagonal pesa más en ${EX[B].n}, abajo en ${EX[A].n}. Los puntos grandes son los del resultado; clic para ir al tema.</div>${g}`;
+}
+function renderCmp(){
+  const el=$('#v-comparar'); const exOpts=EX.map(x=>[String(x.k),x.n]);
+  el.innerHTML=`<div class="stickbox mobnone"><h2 class="sec" style="margin-top:4px">Comparar exámenes ${seg('cm',[['coin','Coincidencias'],['dif','Discrepancias'],['par','Par a par']],C.mode)}</h2>
+   <div class="card filters" id="cmpf"></div></div>
+   <div class="hero fade" id="cmptop"></div>
+   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 2px 8px;align-items:center"><span class="hint" id="cmpdesc" style="font-size:12.5px;color:var(--mute);font-weight:600"></span><span class="count" id="cmpcount"></span></div>
+   <div class="card" id="cmplist"></div>`;
+  drawCmp(true);
+}
+function cmpFilters(){
+  const exBtns=EX.map(x=>`<button class="tog ${C.ex.includes(String(x.k))?'on':''}" data-cex="${x.k}">${x.n}</button>`).join('');
+  let h='';
+  if(C.mode!=='par') h+=`<div class="fgroup"><span class="fl">Exámenes</span><div class="togs">${exBtns}</div></div>`;
+  if(C.mode==='coin'){
+    const n=exIdx().length;
+    h+=`<div class="fgroup"><span class="fl">Prioridad</span>${seg('clvl',[['Alta','Alta'],['MediaAlta','Media o alta']],C.lvl)}</div>
+        <div class="fgroup"><span class="fl">En al menos</span>${seg('cn',Array.from({length:n},(_,i)=>[i+1,(i+1)+(i+1===n?' (todos)':'')]),Math.min(C.nmin,n))}</div>`;
+  }
+  if(C.mode==='par'){
+    const sel=(id,v)=>`<select id="${id}">${EX.map(x=>`<option value="${x.k}" ${String(x.k)===v?'selected':''}>${x.n}</option>`).join('')}</select>`;
+    h+=`<div class="fgroup"><span class="fl">Examen A</span>${sel('cA',C.A)}<button class="btn sm" id="cswap" title="Intercambiar">⇄</button><span class="fl">Examen B</span>${sel('cB',C.B)}</div>
+        <div class="fgroup"><span class="fl">Mostrar</span>${seg('cdir',[['all','Todos'],['A','Más en '+EX[+C.A].n],['B','Más en '+EX[+C.B].n]],C.dir)}</div>`;
+  }
+  if(C.mode!=='coin') h+=`<label class="minp">${C.mode==='dif'?'Diferencia mínima':'Diferencia mínima'} <input type="text" inputmode="decimal" id="cmin" placeholder="0,00" value="${C.min?String(C.min).replace('.',','):''}"> %</label>`;
+  h+=`<div class="fbreak"></div><input type="search" id="cq" placeholder="Buscar tema o especialidad…" value="${esc(C.q)}">${msBtn('cmp','a','Área','áreas')}${msBtn('cmp','e','Especialidad','especialidades')}
+      <button class="btn sm" id="cclr">Limpiar filtros</button><button class="btn sm xl" id="cexp">${XLI} Exportar a Excel</button>`;
+  return h;
+}
+function drawCmp(full){
+  if(full||true){ $('#cmpf').innerHTML=cmpFilters(); bindCmp(); msPaint(); }
+  const rows=cmpRows(); const ex=exIdx();
+  const desc={coin:`Temas con prioridad ${C.lvl==='Alta'?'alta':'media o alta'} en al menos ${Math.min(C.nmin,ex.length)} de: ${ex.map(i=>EX[i].n).join(', ')}. Ordenados por su % promedio en esos exámenes.`,
+    dif:`Temas de prioridad alta en un examen y baja en otro (entre ${ex.map(i=>EX[i].n).join(', ')}), ordenados por la diferencia de %.`,
+    par:`Diferencia de % por tema entre ${EX[+C.A].n} (A) y ${EX[+C.B].n} (B), ordenada de mayor a menor diferencia.`}[C.mode];
+  $('#cmpdesc').textContent=desc; $('#cmpcount').textContent=rows.length+' temas';
+  // resumen
+  const sum=rows.reduce((s,r)=>s+(C.mode==='par'?Math.abs(r.m.v):r.m.v),0);
+  const top = C.mode==='par'
+    ? `<div class="card hcard"><h3>${EX[+C.A].n} vs ${EX[+C.B].n}</h3>${scatterHTML(rows)}</div>`
+    : `<div class="card hcard"><h3>Parecido entre exámenes</h3><div class="hs">Correlación de los % por tema (1 = reparten el peso igual) y temas de prioridad alta en común</div>${matrixHTML()}</div>`;
+  const kp = C.mode==='coin' ? [[rows.length,'temas cumplen la condición'],[rows.reduce((s,r)=>s+r.t.subs.length,0),'subtemas en esos temas'],[fmt(ex.reduce((s,i)=>s+rows.reduce((a,r)=>a+r.t.p[i],0),0)/ex.length,1),'del peso promedio de los exámenes elegidos']]
+    : C.mode==='dif' ? [[rows.length,'temas con prioridad distinta'],[rows.length?fmt(rows[0].m.v,2):'—','mayor diferencia'],[rows.length?esc(rows[0].t.n):'—','tema más dispar']]
+    : [[rows.filter(r=>r.m.v>0).length,'pesan más en '+EX[+C.A].n],[rows.filter(r=>r.m.v<0).length,'pesan más en '+EX[+C.B].n],[fmt(corr(+C.A,+C.B)*100,0).replace(' %','')+' / 100','parecido (correlación)']];
+  $('#cmptop').innerHTML=top+`<div class="card hcard"><h3>Resumen</h3><div class="cks">${kp.map(([v,l],i)=>`<div class="ck" style="--i:${i}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+     <div class="hs" style="margin-top:12px">Consejo: marca los temas con la casilla y usa la barra inferior para copiarlos o exportarlos.</div></div>`;
+  // lista
+  let h=rows.slice(0,CN).map((r,i)=>{ const t=r.t;
+    const met = C.mode==='coin'?`<div class="met"><b>${fmt(r.m.v,2)}</b><span>promedio</span></div>`
+      : C.mode==='dif'?`<div class="met"><b>${fmt(r.m.v,2)}</b><span>diferencia</span></div>`
+      : `<div class="met ${r.m.v>0?'pa':'pb'}"><b>${r.m.v>0?'+':''}${fmt(r.m.v,2)}</b><span>${r.m.v>0?'más en '+EX[+C.A].n:'más en '+EX[+C.B].n}</span></div>`;
+    const act = C.mode==='par'?[+C.A,+C.B]:ex;
+    return `<div class="cmr" style="--i:${Math.min(i,20)}"><input type="checkbox" data-sel="${t.c}" title="Seleccionar tema"><span class="code">${t.c}</span><span class="cmn"><span class="tname" data-copy="${t.c}" title="Copiar">${esc(t.n)}</span><div class="tmeta">${areaChip(t.area)} ${esc(t.esp.n)}</div></span>
+      <div class="cmx">${EX.map(x=>`<div class="${act.includes(x.k)?'':'dim'}"><div class="h">${x.n}</div><div class="pc p-${prioT(t,x.k)}">${fmt(t.p[x.k],2).replace(' %','')}</div></div>`).join('')}</div>${met}<a class="jmp" data-jump="${t.c}" title="Ir al tema en el sílabo">→</a></div>`; }).join('');
+  if(!rows.length) h=`<div class="empty">Ningún tema cumple estas condiciones. Prueba con menos exámenes o una prioridad más amplia.</div>`;
+  if(rows.length>CN) h+=`<button class="btn more" id="cmore">Mostrar más (${rows.length-CN} restantes)</button>`;
+  $('#cmplist').innerHTML=h; const m=$('#cmore'); if(m) m.onclick=()=>{CN+=100; drawCmp();};
+  syncChecks(); stickLayout();
+}
+function bindCmp(){
+  let deb;
+  const q=$('#cq'); q.oninput=()=>{clearTimeout(deb); deb=setTimeout(()=>{C.q=q.value; CN=50; saveC(); drawList2();},180);};
+  const mi=$('#cmin'); if(mi) mi.oninput=()=>{clearTimeout(deb); deb=setTimeout(()=>{C.min=numIn(mi.value)||0; CN=50; saveC(); drawList2();},250);};
+  const a=$('#cA'), b=$('#cB'); if(a){ a.onchange=()=>{C.A=a.value; if(C.A===C.B) C.B=String((+C.A+1)%4); saveC(); drawCmp();}; b.onchange=()=>{C.B=b.value; if(C.A===C.B) C.A=String((+C.B+3)%4); saveC(); drawCmp();}; $('#cswap').onclick=()=>{[C.A,C.B]=[C.B,C.A]; if(C.dir!=='all') C.dir=C.dir==='A'?'B':'A'; saveC(); drawCmp();}; }
+  $('#cclr').onclick=()=>{ Object.assign(C,CBASE()); CN=50; saveC(); renderCmp(); window.scrollTo(0,0); toast('Comparar restablecido'); };
+  $('#cexp').onclick=()=>{ const rows=cmpRows(); const met={coin:'% promedio elegidos',dif:'Diferencia (%)',par:`Diferencia ${EX[+C.A].n} − ${EX[+C.B].n} (%)`}[C.mode];
+    csv('Comparar_'+{coin:'coincidencias',dif:'discrepancias',par:EX[+C.A].n+'_vs_'+EX[+C.B].n}[C.mode],[['Código','Tema','Área','Especialidad',...EX.map(x=>'% '+x.n),...EX.map(x=>'Prioridad '+x.n),met],...rows.map(r=>[r.t.c,r.t.n,r.t.area.n,r.t.esp.n,...EX.map(x=>r.t.p[x.k]),...EX.map(x=>prioT(r.t,x.k)),r.m.v])]); };
+}
+function drawList2(){ const keepF=document.activeElement&&document.activeElement.id; drawCmp(); if(keepF){ const e2=document.getElementById(keepF); if(e2){ e2.focus(); const v=e2.value; e2.setSelectionRange&&e2.setSelectionRange(v.length,v.length);} } }
+document.addEventListener('click',e=>{
+  const tg=e.target.closest('[data-cex]'); if(tg){ const v=tg.dataset.cex; if(C.ex.includes(v)){ if(C.ex.length>2) C.ex=C.ex.filter(x=>x!==v); else { toast('Elige al menos 2 exámenes'); return; } } else C.ex.push(v);
+    C.nmin=Math.min(C.nmin,C.ex.length); if(C.nmin<1) C.nmin=C.ex.length; CN=50; saveC(); drawCmp(); }
+});
 
 renderTray();
 if(VIEW==='ranking'){VIEW='silabo'; F.sort='pct';}
-go(['panel','silabo','examenes'].includes(VIEW)?VIEW:'panel');
+go(['panel','silabo','examenes','comparar'].includes(VIEW)?VIEW:'panel');
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
