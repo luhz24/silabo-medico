@@ -485,7 +485,6 @@ h2.sec{font-size:18px}
   nav.tabs .ind{border-radius:15px;top:5px;bottom:5px}
   .tbi{display:block}
   .navrow{margin-top:10px}
-  .navrow:has(.hx.hide){display:none}
   main{padding:14px 12px 150px}
   .stickbox{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
   .tray{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -591,7 +590,7 @@ h2.sec{font-size:18px}
 :root[data-skin="suave"] .kpi,:root[data-skin="suave"] .hcard,:root[data-skin="suave"] .ablock{border:1px solid var(--line)!important;border-radius:var(--r)!important}
 :root[data-skin="suave"] .stickbox{background:var(--bg)}
 :root[data-skin="suave"] header.top{background:var(--hbg);color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line)}
-@media (min-width:761px){:root[data-skin="suave"] header.top{backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}}
+@media (min-width:1101px){:root[data-skin="suave"] header.top{backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}}
 :root[data-skin="suave"] .top .sub,:root[data-skin="suave"] .zv,:root[data-skin="suave"] .hx>span{color:var(--mute)}
 :root[data-skin="suave"] .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink2)}
 :root[data-skin="suave"] .iconbtn:hover,:root[data-skin="suave"] .iconbtn.txt:hover{background:var(--band);color:var(--ink)}
@@ -604,6 +603,24 @@ h2.sec{font-size:18px}
 :root[data-skin="suave"] nav.tabs button.on{color:var(--ink)}
 :root[data-skin="suave"] .hx .seg button.on{color:var(--onacc)}
 @media (max-width:760px){:root[data-skin="suave"] header.top{background:var(--card)} :root[data-skin="suave"] nav.tabs{background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)} :root[data-skin="suave"] nav.tabs .ind{background:var(--accent)} :root[data-skin="suave"] nav.tabs button.on{color:var(--onacc)}}
+
+/* ----- barra inferior fija en celular y tablet (la barra se mueve fuera de la cabecera) */
+@media (max-width:1100px){
+  body>nav.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;width:auto;max-width:640px;margin:0 auto;z-index:60;padding:5px;border-radius:20px;
+    background:rgba(11,18,32,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -10px rgba(2,6,23,.65);transform:translateZ(0)}
+  body>nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px;font-size:11.5px;min-height:52px;border-radius:15px;flex:1}
+  body>nav.tabs .ind{border-radius:15px;top:5px;bottom:5px}
+  body>nav.tabs .tbi{display:block}
+  main{padding-bottom:150px}
+  .tray{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .navrow{margin-top:10px}
+  .navrow:has(.hx.hide){margin-top:0}
+  :root[data-skin="suave"] header.top{background:var(--card)}
+  :root[data-skin="suave"] body>nav.tabs{background:color-mix(in srgb,var(--card) 92%,transparent);border-color:var(--line);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+  :root[data-skin="suave"] body>nav.tabs .ind{background:var(--accent);box-shadow:none}
+  :root[data-skin="suave"] body>nav.tabs button{color:var(--mute)}
+  :root[data-skin="suave"] body>nav.tabs button.on{color:var(--onacc)}
+}
 </style>
 </head>
 <body>
@@ -736,6 +753,9 @@ addEventListener('resize',stickLayout);
 if(window.ResizeObserver) new ResizeObserver(()=>stickLayout()).observe(document.querySelector('header.top'));
 function moveInd(){const b=$('#tabs button.on'), ind=$('#ind'); if(b){ind.style.left=b.offsetLeft+'px'; ind.style.width=b.offsetWidth+'px';}}
 addEventListener('resize',moveInd);
+const NAVQ=matchMedia('(max-width:1100px)');
+function placeNav(){const n=$('#tabs');if(!n)return;if(NAVQ.matches){if(n.parentElement!==document.body)document.body.appendChild(n)}else{const nr=document.querySelector('.navrow');if(nr&&n.parentElement!==nr)nr.prepend(n)}moveInd();stickLayout()}
+(NAVQ.addEventListener?NAVQ.addEventListener('change',placeNav):NAVQ.addListener(placeNav));
 $('#tabs').onclick=e=>{const b=e.target.closest('button'); if(b) go(b.dataset.v);};
 
 // tema
@@ -1401,7 +1421,7 @@ document.addEventListener('click',e=>{
 
 renderTray();
 if(VIEW==='ranking'){VIEW='silabo'; F.sort='pct';}
-go(['panel','silabo','examenes','comparar'].includes(VIEW)?VIEW:'panel');
+placeNav();go(['panel','silabo','examenes','comparar'].includes(VIEW)?VIEW:'panel');
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 </script>
