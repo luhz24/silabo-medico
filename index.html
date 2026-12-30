@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-skin="suave">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sílabo Médico</title>
 <meta name="description" content="Sílabo general de medicina con el peso de cada tema en EsSalud, ENAM, ENARM y MIR">
-<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -552,6 +552,58 @@ h2.sec{font-size:18px}
 @media (max-width:760px){:root[data-theme="dark"] nav.tabs{background:rgba(10,10,12,.94)}}
 @media (max-width:760px) and (prefers-color-scheme: dark){:root:not([data-theme="light"]) nav.tabs{background:rgba(10,10,12,.94)}}
 
+/* ---------- temas (skins) */
+:root[data-skin="suave"]{--bg:#FFFFFF;--bg2:#FFFFFF;--card:#FFFFFF;--ink:#37352F;--ink2:#4B4943;--mute:#787774;--faint:#A5A49F;--line:#EDECE9;--band:#F7F7F5;--accent:#000000;--accent2:#000000;--sel:#F1F1EF;--onacc:#FFFFFF;--hbg:#FFFFFF;--r:8px;--sh:0 1px 2px rgba(15,23,42,.05),0 4px 14px -8px rgba(15,23,42,.10);--sh2:0 2px 6px rgba(15,23,42,.06),0 14px 30px -16px rgba(15,23,42,.22)}
+:root[data-skin="suave"][data-theme="dark"]{--bg:#000000;--bg2:#000000;--card:#000000;--ink:#ECEBE8;--ink2:#CFCDC8;--mute:#93918C;--faint:#5F5D59;--line:#1D1C1A;--band:#0E0D0C;--accent:#FFFFFF;--accent2:#FFFFFF;--sel:#141414;--onacc:#000000;--hbg:#000000;--sh:0 0 0 1px rgba(255,255,255,.02) inset;--sh2:0 0 0 1px rgba(255,255,255,.02) inset}
+@media (prefers-color-scheme: dark){:root[data-skin="suave"]:not([data-theme="light"]){--bg:#000000;--bg2:#000000;--card:#000000;--ink:#ECEBE8;--ink2:#CFCDC8;--mute:#93918C;--faint:#5F5D59;--line:#1D1C1A;--band:#0E0D0C;--accent:#FFFFFF;--accent2:#FFFFFF;--sel:#141414;--onacc:#000000;--hbg:#000000;--sh:0 0 0 1px rgba(255,255,255,.02) inset;--sh2:0 0 0 1px rgba(255,255,255,.02) inset}}
+:root[data-skin="suave"] body{background:var(--bg)}
+:root[data-skin="suave"] .card{border-radius:var(--r)}
+:root[data-skin="suave"] .seg button.on,:root[data-skin="suave"] .tog.on,:root[data-skin="suave"] .btn.pri,:root[data-skin="suave"] .rank.top,:root[data-skin="suave"] .nbadge{background:var(--accent);color:var(--onacc);box-shadow:none}
+:root[data-skin="suave"] .kpi::after{display:none}
+:root[data-skin="suave"] .kpi .ic{box-shadow:none}
+:root[data-skin="suave"] .logo{background:var(--accent);box-shadow:none}
+:root[data-skin="suave"] .logo svg{stroke:var(--onacc)}
+:root[data-skin="suave"] .ablock::before{background:var(--ac)}
+:root[data-skin="suave"] .ehead{background:color-mix(in srgb,var(--ac) 7%,var(--card));box-shadow:none}
+:root[data-skin="suave"] .tray{background:var(--ink);color:var(--card);border-color:transparent}
+:root[data-skin="suave"] .tray .btn{background:transparent;border-color:color-mix(in srgb,var(--card) 25%,transparent);color:var(--card)}
+:root[data-skin="suave"] .tray .btn.pri{background:var(--accent);color:var(--onacc)}
+:root[data-skin="suave"] .tray .n::before{background:var(--accent);box-shadow:none}
+:root[data-skin="suave"] .bar i{background:var(--bc)}
+:root[data-skin="suave"] .area{color:var(--ink2)!important;background:var(--band)!important;font-weight:600}
+:root[data-skin="suave"] .kpi .ic{background:var(--band);color:var(--ink)}
+:root[data-skin="suave"] .kpi .ic svg{stroke:currentColor}
+:root[data-skin="suave"] .tema::before{background:var(--ink)}
+:root[data-skin="suave"] .tema.open{background:transparent}
+:root[data-skin="suave"] .ehead{background:var(--card);border-bottom:1px solid var(--line)}
+:root[data-skin="suave"] .ablock::before{height:2px}
+:root[data-skin="suave"] .caret{background:transparent}
+:root[data-skin="suave"] .rank{background:transparent}
+:root[data-skin="suave"] .msb,:root[data-skin="suave"] .filters input[type=search],:root[data-skin="suave"] .filters select{background-color:var(--card)}
+:root[data-skin="suave"] .tdone,:root[data-skin="suave"] .btn,:root[data-skin="suave"] .dn{box-shadow:none}
+:root[data-skin="suave"] .lift:hover{transform:none;box-shadow:none}
+:root[data-skin="suave"] h2.sec{font-weight:650;letter-spacing:-.3px}
+:root[data-skin="suave"] .kpi .v{font-weight:650;letter-spacing:-1px}
+:root[data-skin="suave"] .tname{font-weight:600}
+:root[data-skin="suave"] .card{background:transparent;border:0;box-shadow:none;border-radius:0}
+:root[data-skin="suave"] .filters{padding:0 0 14px;border-bottom:1px solid var(--line)!important;border-radius:0}
+:root[data-skin="suave"] #slist,:root[data-skin="suave"] .scroll{border-top:1px solid var(--line)!important}
+:root[data-skin="suave"] .kpi,:root[data-skin="suave"] .hcard,:root[data-skin="suave"] .ablock{border:1px solid var(--line)!important;border-radius:var(--r)!important}
+:root[data-skin="suave"] .stickbox{background:var(--bg)}
+:root[data-skin="suave"] header.top{background:var(--hbg);color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line)}
+@media (min-width:761px){:root[data-skin="suave"] header.top{backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}}
+:root[data-skin="suave"] .top .sub,:root[data-skin="suave"] .zv,:root[data-skin="suave"] .hx>span{color:var(--mute)}
+:root[data-skin="suave"] .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+:root[data-skin="suave"] .iconbtn:hover,:root[data-skin="suave"] .iconbtn.txt:hover{background:var(--band);color:var(--ink)}
+:root[data-skin="suave"] .zbox{background:var(--card);border-color:var(--line)}
+:root[data-skin="suave"] .zbox .iconbtn{border:0;background:transparent}
+:root[data-skin="suave"] nav.tabs,:root[data-skin="suave"] .hx .seg{background:var(--band);border:1px solid var(--line)}
+:root[data-skin="suave"] nav.tabs button,:root[data-skin="suave"] .hx .seg button{color:var(--mute)}
+:root[data-skin="suave"] nav.tabs button:hover,:root[data-skin="suave"] .hx .seg button:hover{color:var(--ink)}
+:root[data-skin="suave"] nav.tabs .ind{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+:root[data-skin="suave"] nav.tabs button.on{color:var(--ink)}
+:root[data-skin="suave"] .hx .seg button.on{color:var(--onacc)}
+@media (max-width:760px){:root[data-skin="suave"] header.top{background:var(--card)} :root[data-skin="suave"] nav.tabs{background:color-mix(in srgb,var(--card) 90%,transparent);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)} :root[data-skin="suave"] nav.tabs .ind{background:var(--accent)} :root[data-skin="suave"] nav.tabs button.on{color:var(--onacc)}}
 </style>
 </head>
 <body>
